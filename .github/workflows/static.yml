@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لجنة الأمن // SECURITY VAULT — ZeRo</title>
+  <style>
+    :root {
+      --bg: #050a0d;
+      --card: #0b1419;
+      --card-2: #101d24;
+      --border: #19313d;
+      --accent: #00d4b6;
+      --accent-soft: rgba(0, 212, 182, 0.14);
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --text: #eaf6f8;
+      --muted: #86a3ae;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0c222a 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .brand-logo-wrap {
+      width: 74px;
+      height: 74px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 212, 182, 0.45);
+      background: #061015;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(0, 212, 182, 0.14);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .maker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #5ef2dc;
+      background: rgba(0, 212, 182, 0.11);
+      border: 1px solid rgba(0, 212, 182, 0.32);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .badge.ok {
+      color: #34d399;
+      border-color: #065f46;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .badge.err {
+      color: #f87171;
+      border-color: #7f1d1d;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #031513;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    button.edit-btn {
+      border-color: rgba(0, 212, 182, 0.45);
+      color: #5ef2dc;
+      background: rgba(0, 212, 182, 0.08);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab {
+      padding: 13px 10px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #5ef2dc;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .opt-pill {
+      font-size: 11px;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .req-pill {
+      font-size: 11px;
+      color: #5ef2dc;
+      background: rgba(0, 212, 182, 0.12);
+      border: 1px solid rgba(0, 212, 182, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .links-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .link-add-btn {
+      min-width: 84px;
+      line-height: 1.3;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .links-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-item-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .media-box {
+      border: 1px dashed #254857;
+      background: rgba(16, 29, 36, 0.65);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .media-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #060b0e;
+      display: none;
+    }
+
+    .preview-box img,
+    .preview-box video {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .record-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .record-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .meta-item {
+      background: rgba(5, 10, 13, 0.45);
+      border: 1px solid rgba(25, 49, 61, 0.7);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .meta-key {
+      color: var(--muted);
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .record-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .record-link {
+      color: #5eead4;
+      font-size: 13px;
+      text-decoration: none;
+      background: rgba(0, 212, 182, 0.08);
+      border: 1px solid rgba(0, 212, 182, 0.25);
+      padding: 7px 10px;
+      border-radius: 10px;
+      word-break: break-all;
+    }
+
+    .record-media {
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #060b0e;
+    }
+
+    .record-media img,
+    .record-media video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .record-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .factory-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0 18px;
+    }
+
+    .factory-footer strong {
+      color: #5ef2dc;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+      background: #092622;
+      border: 1px solid var(--accent);
+      color: #ecfdf5;
+      padding: 12px 15px;
+      border-radius: 12px;
+      display: none;
+      z-index: 200;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 13, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <div class="brand-header">
+        <div class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            src="1000222824.png"
+            alt="شعار لجنة الأمن"
+            onerror="handleLogoFallback()"
+          />
+        </div>
+        <div>
+          <h1>لجنة الأمن // SECURITY VAULT</h1>
+          <span class="maker-tag">⚡ دليل المصنع: ZeRo</span>
+        </div>
+      </div>
+
+      <div class="sub">
+        المنشورات • الدردشات العامة • الدردشات الخاصة • الحسابات • طريقة الرفع على كل الأقسام • حفظ محلي + Supabase
+      </div>
+
+      <div id="sbBadge" class="badge">Supabase: جاري التحقق...</div>
+
+      <div class="row">
+        <button type="button" onclick="lockVault()">🔒 قفل الآن</button>
+        <button type="button" onclick="toggleDevBox()">🛠️ أدوات المطور</button>
+        <button type="button" onclick="document.getElementById('logoPickerInput').click()">🖼️ تحديث شعار الثيم</button>
+        <input type="file" id="logoPickerInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)" />
+        <button type="button" onclick="exportJSON()">↓ تصدير JSON</button>
+        <button type="button" onclick="document.getElementById('importInput').click()">↑ استيراد JSON</button>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="importJSON(event)" />
+      </div>
+
+      <div class="row">
+        <button type="button" class="primary" style="flex:1" onclick="syncWithSupabase()">🔄 مزامنة مع Supabase</button>
+      </div>
+
+      <div id="devBox" style="display:none; font-size:12px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
+        <div>دليل المصنع: <code>ZeRo</code></div>
+        <div>المشروع: <code>world (vzmohvfwxxfbaejnuigq)</code></div>
+        <div>الجدول: <code>public.vault_items</code></div>
+        <div id="devStatus">الحالة: جاهز</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-posts" type="button" class="tab active" onclick="switchBucket('posts')">📌 المنشورات</button>
+      <button id="tab-public_chats" type="button" class="tab" onclick="switchBucket('public_chats')">🌐 الدردشات العامة</button>
+      <button id="tab-private_chats" type="button" class="tab" onclick="switchBucket('private_chats')">🔒 الدردشات الخاصة</button>
+      <button id="tab-accounts" type="button" class="tab" onclick="switchBucket('accounts')">👤 الحسابات</button>
+    </div>
+
+    <div class="panel">
+      <h2 id="formHeading" class="section-title">🛡️ إضافة سجل جديد — المنشورات</h2>
+
+      <div id="editBanner" class="edit-banner">
+        <span id="editBannerText">وضع التعديل نشط</span>
+        <button type="button" onclick="cancelEdit()">إلغاء التعديل</button>
+      </div>
+
+      <div id="group-upload-method" class="field-group">
+        <div class="label-row">
+          <label for="uploadMethodInput">طريقة الرفع</label>
+          <span class="req-pill">جميع الأقسام</span>
+        </div>
+        <select id="uploadMethodInput">
+          <option value="">اختر طريقة الرفع...</option>
+          <option value="تلقائي / نظام">تلقائي / نظام</option>
+          <option value="يدوي / مشرف">يدوي / مشرف</option>
+          <option value="بلاغ مستخدم">بلاغ مستخدم</option>
+          <option value="مراجعة دورية">مراجعة دورية</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">
+          <label for="reasonInput">السبب</label>
+          <span class="req-pill">أساسي</span>
+        </div>
+        <textarea id="reasonInput" placeholder="اكتب سبب المخالفة أو الإجراء..."></textarea>
+      </div>
+
+      <div id="group-single-user" class="field-group">
+        <div class="label-row">
+          <label for="singleUserLinkInput">رابط المستخدم</label>
+          <span class="req-pill">حساب المخالف</span>
+        </div>
+        <input id="singleUserLinkInput" type="url" placeholder="https://... رابط حساب المستخدم" />
+      </div>
+
+      <div id="group-multi-users" class="field-group" style="display:none;">
+        <div class="label-row">
+          <label>رابط المستخدم (أكثر من رابط)</label>
+          <span class="req-pill">متعدد</span>
+        </div>
+        <div class="links-wrap">
+          <button type="button" class="link-add-btn" onclick="addUserLinkField()">+ إضافة<br>مستخدم</button>
+          <div id="userLinksStack" class="links-stack">
+            <input type="url" class="user-link-input" placeholder="(رابط مستخدم #1) https://..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="group-post-link" class="field-group">
+        <div class="label-row">
+          <label for="postLinkInput">رابط المنشور</label>
+          <span class="opt-pill">اختياري</span>
+        </div>
+        <input id="postLinkInput" type="url" placeholder="https://... رابط المنشور (اختياري)" />
+      </div>
+
+      <div id="group-chat-link" class="field-group" style="display:none;">
+        <div class="label-row">
+          <label for="chatLinkInput">رابط الدردشة</label>
+          <span class="req-pill">الدردشة العامة</span>
+        </div>
+        <input id="chatLinkInput" type="url" placeholder="https://... رابط الدردشة العامة" />
+      </div>
+
+      <div id="group-reporter-link" class="field-group">
+        <div class="label-row">
+          <label for="reporterLinkInput">رابط المبلغ</label>
+          <span id="reporterBadge" class="opt-pill">اختياري</span>
+        </div>
+        <input id="reporterLinkInput" type="url" placeholder="https://... رابط حساب المبلغ" />
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">
+          <label>دليل المخالفة (صورة أو فيديو أو رابط)</label>
+          <span class="opt-pill">دليل</span>
+        </div>
+        <div class="media-box">
+          <div class="media-actions">
+            <button type="button" onclick="document.getElementById('mediaFileInput').click()">📁 اختيار صورة أو فيديو</button>
+            <button type="button" class="danger" onclick="clearMedia()">إزالة الدليل</button>
+            <span id="mediaStatus" class="media-status">لم يتم اختيار ملف أو رابط دليل</span>
+          </div>
+          <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none" onchange="handleMediaFile(event)" />
+          <input type="url" id="mediaUrlInput" placeholder="أو ضع رابط مباشر لصورة أو فيديو أو دليل..." oninput="handleDirectMediaUrl()" />
+          <div id="mediaPreview" class="preview-box"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:0;">
+        <button id="submitBtn" type="button" class="primary" style="flex:1" onclick="saveRecord()">+ حفظ في المنشورات</button>
+        <button type="button" onclick="resetForm()">مسح الحقول</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">📂 السجلات والوسائط المحفوظة</h2>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="ابحث في طريقة الرفع، السبب، روابط المستخدمين، أو روابط الدردشة..."
+        oninput="renderFeed()"
+      />
+      <div id="feedList" class="feed-grid"></div>
+    </div>
+
+    <div class="factory-footer">
+      دليل المصنع: <strong>ZeRo</strong> • SECURITY VAULT
+    </div>
+  </div>
+
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <h3 style="margin:0 0 8px;">الخزنة مقفلة</h3>
+      <div class="sub">أدخل رمز المرور للفتح (أو اتركه فارغاً إذا لم تعيّن رمزاً)</div>
+      <div class="field-group">
+        <label for="passInput">رمز المرور</label>
+        <input id="passInput" type="password" placeholder="••••••••" />
+      </div>
+      <button type="button" class="primary" style="width:100%" onclick="unlockVault()">فتح الخزنة</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://vzmohvfwxxfbaejnuigq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u95dAHPo7LbSd63GTjpzHQ_AIHBv8se";
+    const TABLE_NAME = "vault_items";
+    const FACTORY_MARK = "ZeRo";
+
+    const STORAGE_KEY = "sec_vault_custom_sections_v1";
+    const LOGO_KEY = "sec_vault_brand_logo_v1";
+    const LOCK_KEY = "sec_vault_custom_locked_v1";
+    const PASS_KEY = "sec_vault_custom_pass_v1";
+
+    const BUCKET_LABELS = {
+      posts: "المنشورات",
+      public_chats: "الدردشات العامة",
+      private_chats: "الدردشات الخاصة",
+      accounts: "الحسابات"
+    };
+
+    const sbClient =
+      window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
+
+    let currentBucket = "posts";
+    let editingId = null;
+    let records = [];
+    let currentMediaDataUrl = "";
+    let currentMediaKind = "";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 3400);
+    }
+
+    function setBadge(text, state = "") {
+      const badge = document.getElementById("sbBadge");
+      badge.textContent = text;
+      badge.className = "badge" + (state ? " " + state : "");
+      const devStatus = document.getElementById("devStatus");
+      if (devStatus) devStatus.textContent = "الحالة: " + text;
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleLogoFallback() {
+      const savedLogo = localStorage.getItem(LOGO_KEY);
+      const img = document.getElementById("brandLogoImg");
+      if (savedLogo && img && img.src !== savedLogo) {
+        img.src = savedLogo;
+      } else if (img) {
+        img.style.display = "none";
+      }
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        try {
+          localStorage.setItem(LOGO_KEY, dataUrl);
+        } catch (e) {}
+        const img = document.getElementById("brandLogoImg");
+        if (img) {
+          img.style.display = "block";
+          img.src = dataUrl;
+        }
+        showToast("تم تحديث شعار الثيم بنجاح.");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function detectMediaKind(src) {
+      const s = String(src || "").toLowerCase();
+      if (!s) return "";
+      if (s.startsWith("data:video/") || /\.(mp4|webm|mov|m4v|ogg)(\?|#|$)/i.test(s)) {
+        return "video";
+      }
+      if (s.startsWith("data:image/") || /\.(jpg|jpeg|png|gif|webp|bmp|svg)(\?|#|$)/i.test(s)) {
+        return "image";
+      }
+      return "link";
+    }
+
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        records = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        records = [];
+      }
+    }
+
+    function saveLocalRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        showToast("تنبيه: مساحة التخزين المحلية ممتلئة بسبب حجم الوسائط.");
+      }
+    }
+
+    function applyBucketFormVisibility() {
+      const isPublicChat = currentBucket === "public_chats";
+      const isPrivateChat = currentBucket === "private_chats";
+      const isPosts = currentBucket === "posts";
+
+      document.getElementById("group-upload-method").style.display = "block";
+      document.getElementById("group-post-link").style.display = isPosts ? "block" : "none";
+
+      document.getElementById("group-multi-users").style.display = isPublicChat ? "block" : "none";
+      document.getElementById("group-chat-link").style.display = isPublicChat ? "block" : "none";
+      document.getElementById("group-single-user").style.display = isPublicChat ? "none" : "block";
+
+      const repBadge = document.getElementById("reporterBadge");
+      if (isPrivateChat) {
+        repBadge.textContent = "مطلوب";
+        repBadge.className = "req-pill";
+      } else {
+        repBadge.textContent = "اختياري";
+        repBadge.className = "opt-pill";
+      }
+
+      document.getElementById("formHeading").textContent =
+        (editingId ? "✏️ تعديل سجل — " : "🛡️ إضافة سجل جديد — ") + BUCKET_LABELS[currentBucket];
+
+      document.getElementById("submitBtn").textContent = editingId
+        ? "💾 حفظ التعديلات"
+        : "+ حفظ في " + BUCKET_LABELS[currentBucket];
+    }
+
+    function switchBucket(bucket, keepEdit = false) {
+      currentBucket = bucket;
+      if (!keepEdit && editingId) {
+        editingId = null;
+        document.getElementById("editBanner").style.display = "none";
+      }
+      ["posts", "public_chats", "private_chats", "accounts"].forEach((b) => {
+        document.getElementById("tab-" + b).classList.toggle("active", b === bucket);
+      });
+      applyBucketFormVisibility();
+      renderFeed();
+    }
+
+    function addUserLinkField(initialValue = "") {
+      const stack = document.getElementById("userLinksStack");
+      const count = stack.querySelectorAll(".user-link-input").length + 1;
+      const row = document.createElement("div");
+      row.className = "link-item-row";
+
+      const input = document.createElement("input");
+      input.type = "url";
+      input.className = "user-link-input";
+      input.placeholder = `(رابط مستخدم #${count}) https://...`;
+      input.value = initialValue;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "danger";
+      removeBtn.textContent = "✕";
+      removeBtn.onclick = () => row.remove();
+
+      row.appendChild(input);
+      row.appendChild(removeBtn);
+      stack.appendChild(row);
+    }
+
+    function setUserLinksStack(urls) {
+      const stack = document.getElementById("userLinksStack");
+      stack.innerHTML = "";
+      const list = Array.isArray(urls) && urls.length ? urls : [""];
+      list.forEach((u, i) => {
+        if (i === 0) {
+          const inp = document.createElement("input");
+          inp.type = "url";
+          inp.className = "user-link-input";
+          inp.placeholder = "(رابط مستخدم #1) https://...";
+          inp.value = u || "";
+          stack.appendChild(inp);
+        } else {
+          addUserLinkField(u || "");
+        }
+      });
+    }
+
+    function collectUserLinks() {
+      return Array.from(document.querySelectorAll(".user-link-input"))
+        .map((inp) => inp.value.trim())
+        .filter(Boolean);
+    }
+
+    function updateMediaPreview(src, kind) {
+      const box = document.getElementById("mediaPreview");
+      if (!src) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      const detected = kind || detectMediaKind(src);
+      if (detected === "video") {
+        box.style.display = "block";
+        box.innerHTML = `<video src="${escapeHTML(src)}" controls playsinline></video>`;
+      } else if (detected === "image") {
+        box.style.display = "block";
+        box.innerHTML = `<img src="${escapeHTML(src)}" alt="معاينة الدليل" />`;
+      } else {
+        box.style.display = "block";
+        box.innerHTML = `<div style="padding:12px; font-size:13px;"><a class="record-link" href="${escapeHTML(src)}" target="_blank" rel="noopener noreferrer">🔗 فتح رابط الدليل: ${escapeHTML(src)}</a></div>`;
+      }
+    }
+
+    function handleMediaFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      currentMediaKind = file.type.startsWith("video/") ? "video" : "image";
+      document.getElementById("mediaStatus").textContent = `الملف المحدد: ${file.name}`;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentMediaDataUrl = String(reader.result || "");
+        updateMediaPreview(currentMediaDataUrl, currentMediaKind);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleDirectMediaUrl() {
+      const urlVal = document.getElementById("mediaUrlInput").value.trim();
+      if (!urlVal) {
+        if (!currentMediaDataUrl) {
+          currentMediaKind = "";
+          updateMediaPreview("", "");
+        }
+        return;
+      }
+      currentMediaKind = detectMediaKind(urlVal);
+      document.getElementById("mediaStatus").textContent = "تم تحديد رابط دليل";
+      updateMediaPreview(urlVal, currentMediaKind);
+    }
+
+    function clearMedia() {
+      currentMediaDataUrl = "";
+      currentMediaKind = "";
+      document.getElementById("mediaFileInput").value = "";
+      document.getElementById("mediaUrlInput").value = "";
+      document.getElementById("mediaStatus").textContent = "لم يتم اختيار ملف أو رابط دليل";
+      updateMediaPreview("", "");
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      document.getElementById("editBanner").style.display = "none";
+      resetForm();
+      applyBucketFormVisibility();
+    }
+
+    function resetForm() {
+      document.getElementById("uploadMethodInput").value = "";
+      document.getElementById("reasonInput").value = "";
+      document.getElementById("singleUserLinkInput").value = "";
+      document.getElementById("postLinkInput").value = "";
+      document.getElementById("chatLinkInput").value = "";
+      document.getElementById("reporterLinkInput").value = "";
+      setUserLinksStack([""]);
+      clearMedia();
+    }
+
+    function buildTitleFromData(bucket, reason, userLinks, singleUser) {
+      const prefix = BUCKET_LABELS[bucket] || "سجل";
+      const mainUser = (bucket === "public_chats" ? (userLinks[0] || "") : singleUser) || "";
+      const shortReason = (reason || "").split("\n")[0].slice(0, 50);
+      if (shortReason && mainUser) return `${prefix} — ${shortReason}`;
+      if (shortReason) return `${prefix}: ${shortReason}`;
+      if (mainUser) return `${prefix} — ${mainUser}`;
+      return `${prefix} #${Date.now().toString().slice(-5)}`;
+    }
+
+    function serializeNotesPayload(rec) {
+      return JSON.stringify({
+        factory: FACTORY_MARK,
+        upload_method: rec.upload_method || "",
+        reason: rec.reason || "",
+        user_links: Array.isArray(rec.user_links) ? rec.user_links : [],
+        post_link: rec.post_link || "",
+        chat_link: rec.chat_link || "",
+        reporter_link: rec.reporter_link || ""
+      });
+    }
+
+    function parseRecordFields(rawItem) {
+      let extra = {};
+      if (rawItem && typeof rawItem.notes === "string" && rawItem.notes.trim().startsWith("{")) {
+        try {
+          extra = JSON.parse(rawItem.notes);
+        } catch (e) {
+          extra = {};
+        }
+      }
+
+      const bucket = BUCKET_LABELS[rawItem.bucket] ? rawItem.bucket : "posts";
+      const userLinks = Array.isArray(rawItem.user_links)
+        ? rawItem.user_links
+        : Array.isArray(extra.user_links)
+          ? extra.user_links
+          : Array.isArray(rawItem.links)
+            ? rawItem.links
+            : [];
+
+      const reason =
+        rawItem.reason !== undefined
+          ? rawItem.reason
+          : extra.reason !== undefined
+            ? extra.reason
+            : rawItem.notes && !rawItem.notes.trim().startsWith("{")
+              ? rawItem.notes
+              : "";
+
+      return {
+        id: rawItem.id,
+        bucket,
+        factory: rawItem.factory || extra.factory || FACTORY_MARK,
+        title: rawItem.title || buildTitleFromData(bucket, reason, userLinks, extra.user_link || ""),
+        upload_method: rawItem.upload_method || extra.upload_method || "",
+        reason: reason || "",
+        user_link: rawItem.user_link || extra.user_link || userLinks[0] || "",
+        user_links: userLinks,
+        post_link: rawItem.post_link || extra.post_link || "",
+        chat_link: rawItem.chat_link || extra.chat_link || "",
+        reporter_link: rawItem.reporter_link || extra.reporter_link || "",
+        media_url: rawItem.media_url || "",
+        media_kind: rawItem.media_kind || detectMediaKind(rawItem.media_url || ""),
+        likes: Number.isFinite(Number(rawItem.likes)) ? Number(rawItem.likes) : 0,
+        updated_at: rawItem.updated_at || new Date().toISOString()
+      };
+    }
+
+    function toSupabaseRow(rec) {
+      const safeMediaUrl =
+        rec.media_url && !String(rec.media_url).startsWith("data:") ? rec.media_url : "";
+      const combinedLinks = [
+        ...(Array.isArray(rec.user_links) ? rec.user_links : []),
+        rec.user_link,
+        rec.post_link,
+        rec.chat_link,
+        rec.reporter_link
+      ]
+        .map((x) => String(x || "").trim())
+        .filter(Boolean);
+
+      return {
+        id: rec.id,
+        bucket: rec.bucket || "posts",
+        title: rec.title || buildTitleFromData(rec.bucket, rec.reason, rec.user_links, rec.user_link),
+        links: Array.from(new Set(combinedLinks)),
+        notes: serializeNotesPayload(rec),
+        media_url: safeMediaUrl,
+        media_kind: rec.media_kind || "",
+        likes: Number.isFinite(Number(rec.likes)) ? Number(rec.likes) : 0,
+        updated_at: rec.updated_at || new Date().toISOString()
+      };
+    }
+
+    function fromSupabaseRow(row, existingLocal) {
+      const parsedRemote = parseRecordFields(row);
+      const localMedia =
+        existingLocal && existingLocal.media_url && String(existingLocal.media_url).startsWith("data:")
+          ? existingLocal.media_url
+          : "";
+      const chosenMedia = parsedRemote.media_url || localMedia || "";
+      return {
+        ...parsedRemote,
+        media_url: chosenMedia,
+        media_kind: parsedRemote.media_kind || detectMediaKind(chosenMedia)
+      };
+    }
+
+    function startEditRecord(id) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+
+      editingId = rec.id;
+      switchBucket(rec.bucket || "posts", true);
+
+      document.getElementById("editBanner").style.display = "flex";
+      document.getElementById("editBannerText").textContent =
+        `تعديل سجل في قسم «${BUCKET_LABELS[currentBucket]}»`;
+
+      document.getElementById("uploadMethodInput").value = rec.upload_method || "";
+      document.getElementById("reasonInput").value = rec.reason || "";
+      document.getElementById("singleUserLinkInput").value = rec.user_link || "";
+      document.getElementById("postLinkInput").value = rec.post_link || "";
+      document.getElementById("chatLinkInput").value = rec.chat_link || "";
+      document.getElementById("reporterLinkInput").value = rec.reporter_link || "";
+
+      const multiList =
+        Array.isArray(rec.user_links) && rec.user_links.length
+          ? rec.user_links
+          : rec.user_link
+            ? [rec.user_link]
+            : [""];
+      setUserLinksStack(multiList);
+
+      clearMedia();
+      if (rec.media_url) {
+        if (String(rec.media_url).startsWith("data:")) {
+          currentMediaDataUrl = rec.media_url;
+          currentMediaKind = rec.media_kind || detectMediaKind(rec.media_url);
+          document.getElementById("mediaStatus").textContent = "دليل محفوظ من الجهاز";
+        } else {
+          document.getElementById("mediaUrlInput").value = rec.media_url;
+          currentMediaKind = rec.media_kind || detectMediaKind(rec.media_url);
+          document.getElementById("mediaStatus").textContent = "رابط دليل محفوظ";
+        }
+        updateMediaPreview(rec.media_url, currentMediaKind);
+      }
+
+      document.getElementById("formHeading").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("تم تحميل السجل للتعديل.");
+    }
+
+    async function saveRecord() {
+      const uploadMethod = document.getElementById("uploadMethodInput").value.trim();
+      const reason = document.getElementById("reasonInput").value.trim();
+      const userLinks = currentBucket === "public_chats" ? collectUserLinks() : [];
+      const singleUserLink =
+        currentBucket !== "public_chats"
+          ? document.getElementById("singleUserLinkInput").value.trim()
+          : "";
+      const postLink =
+        currentBucket === "posts"
+          ? document.getElementById("postLinkInput").value.trim()
+          : "";
+      const chatLink =
+        currentBucket === "public_chats"
+          ? document.getElementById("chatLinkInput").value.trim()
+          : "";
+      const reporterLink = document.getElementById("reporterLinkInput").value.trim();
+
+      const directMediaUrl = document.getElementById("mediaUrlInput").value.trim();
+      const finalMediaUrl = currentMediaDataUrl || directMediaUrl || "";
+      const finalMediaKind = finalMediaUrl
+        ? currentMediaKind || detectMediaKind(finalMediaUrl)
+        : "";
+
+      if (currentBucket === "private_chats" && !reporterLink) {
+        showToast("رابط المبلغ مطلوب في قسم الدردشات الخاصة.");
+        return;
+      }
+
+      const hasAnyContent =
+        uploadMethod ||
+        reason ||
+        singleUserLink ||
+        userLinks.length ||
+        postLink ||
+        chatLink ||
+        reporterLink ||
+        finalMediaUrl;
+
+      if (!hasAnyContent) {
+        showToast("أدخل بيانات السجل أو السبب أو الدليل قبل الحفظ.");
+        return;
+      }
+
+      const existing = editingId ? records.find((r) => r.id === editingId) : null;
+      const recObj = {
+        id: existing ? existing.id : "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        bucket: currentBucket,
+        factory: FACTORY_MARK,
+        title: buildTitleFromData(currentBucket, reason, userLinks, singleUserLink),
+        upload_method: uploadMethod,
+        reason,
+        user_link: currentBucket === "public_chats" ? (userLinks[0] || "") : singleUserLink,
+        user_links: currentBucket === "public_chats" ? userLinks : (singleUserLink ? [singleUserLink] : []),
+        post_link: postLink,
+        chat_link: chatLink,
+        reporter_link: reporterLink,
+        media_url: finalMediaUrl,
+        media_kind: finalMediaKind,
+        likes: existing ? existing.likes : 0,
+        updated_at: new Date().toISOString()
+      };
+
+      if (existing) {
+        records = records.map((r) => (r.id === existing.id ? recObj : r));
+      } else {
+        records.unshift(recObj);
+      }
+
+      saveLocalRecords();
+      renderFeed();
+
+      const wasEditing = Boolean(existing);
+      editingId = null;
+      document.getElementById("editBanner").style.display = "none";
+      resetForm();
+      applyBucketFormVisibility();
+      showToast(wasEditing ? "تم تحديث السجل بنجاح." : "تم حفظ السجل في الخزنة.");
+
+      if (sbClient) {
+        const { error } = await sbClient
+          .from(TABLE_NAME)
+          .upsert(toSupabaseRow(recObj), { onConflict: "id" });
+        if (error) {
+          setBadge("Supabase: خطأ في المزامنة", "err");
+          showToast("حُفظ محلياً، وتعذر رفعه إلى Supabase: " + error.message);
+        } else {
+          setBadge("Supabase: متصل ومتزامن", "ok");
+        }
+      }
+    }
+
+    async function toggleLike(id) {
+      const target = records.find((r) => r.id === id);
+      if (!target) return;
+      target.likes = (Number(target.likes) || 0) + 1;
+      target.updated_at = new Date().toISOString();
+      saveLocalRecords();
+      renderFeed();
+
+      if (sbClient) {
+        const { error } = await sbClient
+          .from(TABLE_NAME)
+          .upsert(toSupabaseRow(target), { onConflict: "id" });
+        if (!error) setBadge("Supabase: متصل ومتزامن", "ok");
+      }
+    }
+
+    async function deleteRecord(id) {
+      records = records.filter((r) => r.id !== id);
+      if (editingId === id) {
+        cancelEdit();
+      }
+      saveLocalRecords();
+      renderFeed();
+      showToast("تم حذف السجل.");
+
+      if (sbClient) {
+        const { error } = await sbClient.from(TABLE_NAME).delete().eq("id", id);
+        if (error) {
+          showToast("حُذف محلياً، وتعذر حذفه من Supabase: " + error.message);
+        } else {
+          setBadge("Supabase: متصل ومتزامن", "ok");
+        }
+      }
+    }
+
+    function renderLinkAnchor(label, url) {
+      if (!url) return "";
+      return `<a class="record-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHTML(label)}: ${escapeHTML(url)}</a>`;
+    }
+
+    function renderFeed() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const list = document.getElementById("feedList");
+
+      const filtered = records.filter((rec) => {
+        if ((rec.bucket || "posts") !== currentBucket) return false;
+        if (!q) return true;
+        const blob = [
+          rec.title,
+          rec.factory,
+          rec.upload_method,
+          rec.reason,
+          rec.user_link,
+          ...(rec.user_links || []),
+          rec.post_link,
+          rec.chat_link,
+          rec.reporter_link,
+          rec.media_url
+        ]
+          .join(" ")
+          .toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="sub" style="margin-top:8px;">لا توجد سجلات محفوظة في قسم «${BUCKET_LABELS[currentBucket]}» حالياً.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((rec) => {
+          const metaRows = [];
+          if (rec.upload_method) {
+            metaRows.push(`<div class="meta-item"><span class="meta-key">طريقة الرفع:</span>${escapeHTML(rec.upload_method)}</div>`);
+          }
+          if (rec.reason) {
+            metaRows.push(`<div class="meta-item"><span class="meta-key">السبب:</span>${escapeHTML(rec.reason)}</div>`);
+          }
+
+          const linkItems = [];
+          if (rec.bucket === "public_chats") {
+            const uList = Array.isArray(rec.user_links) && rec.user_links.length ? rec.user_links : (rec.user_link ? [rec.user_link] : []);
+            uList.forEach((u, idx) => {
+              linkItems.push(renderLinkAnchor(`رابط المستخدم #${idx + 1}`, u));
+            });
+            if (rec.chat_link) linkItems.push(renderLinkAnchor("رابط الدردشة", rec.chat_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ (اختياري)", rec.reporter_link));
+          } else if (rec.bucket === "posts") {
+            if (rec.user_link) linkItems.push(renderLinkAnchor("رابط المستخدم", rec.user_link));
+            if (rec.post_link) linkItems.push(renderLinkAnchor("رابط المنشور (اختياري)", rec.post_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ (اختياري)", rec.reporter_link));
+          } else if (rec.bucket === "private_chats") {
+            if (rec.user_link) linkItems.push(renderLinkAnchor("رابط المستخدم", rec.user_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ", rec.reporter_link));
+          } else if (rec.bucket === "accounts") {
+            if (rec.user_link) linkItems.push(renderLinkAnchor("رابط المستخدم", rec.user_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ (اختياري)", rec.reporter_link));
+          }
+
+          let mediaHtml = "";
+          if (rec.media_url) {
+            if (rec.media_kind === "video") {
+              mediaHtml = `<div class="record-media"><video src="${escapeHTML(rec.media_url)}" controls playsinline></video></div>`;
+            } else if (rec.media_kind === "image") {
+              mediaHtml = `<div class="record-media"><img src="${escapeHTML(rec.media_url)}" alt="دليل المخالفة" /></div>`;
+            } else {
+              linkItems.push(renderLinkAnchor("دليل المخالفة (رابط)", rec.media_url));
+            }
+          }
+
+          return `
+            <article class="record-card">
+              <div class="record-top">
+                <h3 class="record-title">${escapeHTML(rec.title)}</h3>
+                <span class="opt-pill">${escapeHTML(BUCKET_LABELS[rec.bucket] || "سجل")}</span>
+              </div>
+              ${metaRows.length ? `<div class="meta-list">${metaRows.join("")}</div>` : ""}
+              ${linkItems.length ? `<div class="record-links">${linkItems.join("")}</div>` : ""}
+              ${mediaHtml}
+              <div class="record-footer">
+                <span>🕒 ${escapeHTML(rec.updated_at || "")} • ${escapeHTML(rec.factory || FACTORY_MARK)}</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="edit-btn" onclick="startEditRecord('${escapeHTML(rec.id)}')">✏️ تعديل</button>
+                  <button type="button" onclick="toggleLike('${escapeHTML(rec.id)}')">👍 (${Number(rec.likes) || 0})</button>
+                  <button type="button" class="danger" onclick="deleteRecord('${escapeHTML(rec.id)}')">حذف</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function syncWithSupabase() {
+      if (!sbClient) {
+        setBadge("Supabase: غير مضبوط", "err");
+        showToast("تعذر تهيئة عميل Supabase.");
+        return;
+      }
+
+      setBadge("Supabase: جاري المزامنة...", "");
+      try {
+        if (records.length) {
+          const rowsToPush = records.map(toSupabaseRow);
+          const { error: upErr } = await sbClient
+            .from(TABLE_NAME)
+            .upsert(rowsToPush, { onConflict: "id" });
+          if (upErr) throw upErr;
+        }
+
+        const { data, error: selErr } = await sbClient.from(TABLE_NAME).select("*");
+        if (selErr) throw selErr;
+
+        if (Array.isArray(data)) {
+          const localMap = new Map(records.map((r) => [r.id, r]));
+          const mergedMap = new Map(records.map((r) => [r.id, r]));
+
+          data.forEach((row) => {
+            if (row && row.id) {
+              mergedMap.set(row.id, fromSupabaseRow(row, localMap.get(row.id)));
+            }
+          });
+
+          records = Array.from(mergedMap.values()).sort((a, b) =>
+            String(b.updated_at || "").localeCompare(String(a.updated_at || ""))
+          );
+          saveLocalRecords();
+          renderFeed();
+        }
+
+        setBadge("Supabase: متصل ومتزامن", "ok");
+        showToast("تمت المزامنة مع Supabase بنجاح.");
+      } catch (err) {
+        setBadge("Supabase: فشل الاتصال", "err");
+        showToast("خطأ المزامنة: " + (err && err.message ? err.message : err));
+      }
+    }
+
+    function exportJSON() {
+      const payload = {
+        factory: FACTORY_MARK,
+        exported_at: new Date().toISOString(),
+        records
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "security-vault-zero.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية JSON.");
+    }
+
+    function importJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const rawParsed = JSON.parse(String(reader.result || "[]"));
+          const list = Array.isArray(rawParsed)
+            ? rawParsed
+            : Array.isArray(rawParsed && rawParsed.records)
+              ? rawParsed.records
+              : null;
+          if (!list) throw new Error("تنسيق JSON غير صالح");
+          const map = new Map(records.map((r) => [r.id, parseRecordFields(r)]));
+          list.forEach((item) => {
+            if (item && item.id) {
+              map.set(item.id, parseRecordFields(item));
+            }
+          });
+          records = Array.from(map.values());
+          saveLocalRecords();
+          renderFeed();
+          showToast("تم استيراد السجلات بنجاح.");
+        } catch (err) {
+          showToast("فشل الاستيراد: " + (err && err.message ? err.message : err));
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function toggleDevBox() {
+      const box = document.getElementById("devBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function lockVault() {
+      localStorage.setItem(LOCK_KEY, "1");
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    function unlockVault() {
+      const savedPass = localStorage.getItem(PASS_KEY) || "";
+      const entered = document.getElementById("passInput").value || "";
+      if (!savedPass || entered === savedPass) {
+        localStorage.setItem(LOCK_KEY, "0");
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("passInput").value = "";
+        showToast("تم فتح الخزنة.");
+      } else {
+        showToast("رمز المرور غير صحيح.");
+      }
+    }
+
+    const savedLogoOnLoad = localStorage.getItem(LOGO_KEY);
+    if (savedLogoOnLoad) {
+      const imgEl = document.getElementById("brandLogoImg");
+      if (imgEl) imgEl.src = savedLogoOnLoad;
+    }
+
+    loadLocalRecords();
+    records = records.map(parseRecordFields);
+    applyBucketFormVisibility();
+    renderFeed();
+
+    if (localStorage.getItem(LOCK_KEY) === "1") {
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    if (sbClient) {
+      setBadge("Supabase: جاهز للمزامنة", "ok");
+    } else {
+      setBadge("Supabase: غير مضبوط", "err");
+    }
+  </script>
+</body>
+</html>
