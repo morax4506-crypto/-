@@ -3,1064 +3,1479 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسودة</title>
+  <title>لجنة الأمن // SECURITY VAULT — ZeRo</title>
   <style>
     :root {
-      --bg-void: #030709;
-      --surface: rgba(8, 18, 23, 0.94);
-      --teal-glow: #00F0FF;
-      --text: #ECFEFF;
-      --muted: #64748B;
-      --amber: #F59E0B;
-      --danger: #EF4444;
-      --hex-clip: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
-      --card-clip: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+      --bg: #050a0d;
+      --card: #0b1419;
+      --card-2: #101d24;
+      --border: #19313d;
+      --accent: #00d4b6;
+      --accent-soft: rgba(0, 212, 182, 0.14);
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --text: #eaf6f8;
+      --muted: #86a3ae;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(circle at 50% 12%, rgba(0, 240, 255, 0.16), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(8, 145, 178, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.08), transparent 45%),
-        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0c222a 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px 14px 80px;
-    }
-
-    #draftLockScreen {
-      position: fixed;
-      inset: 0;
-      background: #090b0e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 2000;
-    }
-
-    #draftLockScreen.hidden { display: none; }
-
-    .draft-sheet {
-      width: 100%;
-      max-width: 360px;
-      background: #101318;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
-      padding: 20px 18px;
-      color: #cbd5e1;
-    }
-
-    .draft-header-line {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
-    }
-
-    .draft-note-preview {
-      font-size: 0.8rem;
-      color: #64748b;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-
-    .draft-code-input {
-      width: 100%;
-      background: #090b0e;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 5px;
-      padding: 9px 11px;
-      color: #e2e8f0;
-      font-size: 0.92rem;
-      text-align: center;
-      letter-spacing: 2px;
-      direction: ltr;
-      outline: none;
-      margin-bottom: 10px;
-    }
-
-    .draft-submit-btn {
-      width: 100%;
-      background: #1e242d;
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 5px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .draft-submit-btn:hover { background: #262e3a; }
-
-    .draft-msg {
-      margin-top: 8px;
-      min-height: 18px;
-      font-size: 0.78rem;
-      color: #f87171;
-      text-align: center;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
-    .top-bar {
-      background: linear-gradient(135deg, rgba(8, 20, 26, 0.96), rgba(4, 11, 15, 0.96));
-      border: 1px solid rgba(0, 240, 255, 0.32);
-      box-shadow: 0 0 28px rgba(0, 240, 255, 0.1);
-      clip-path: var(--card-clip);
-      padding: 18px 22px;
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
       margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
       gap: 14px;
-      position: relative;
+      margin-bottom: 10px;
     }
 
-    .top-bar::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--teal-glow), #CBD5E1, var(--teal-glow), transparent);
-      opacity: 0.7;
-    }
-
-    .brand-wrap { display: flex; align-items: center; gap: 14px; }
-
-    .emblem-hex {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(145deg, #0E2A33, #051014);
-      border: 1px solid var(--teal-glow);
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--teal-glow);
-      font-size: 1.3rem;
-      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-    }
-
-    .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      background: linear-gradient(180deg, #FFFFFF 10%, #CBD5E1 55%, #64748B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand small {
-      display: block;
-      color: #67E8F9;
-      opacity: 0.78;
-      font-size: 0.8rem;
-      margin-top: 3px;
-    }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    button, .btn-label {
-      cursor: pointer;
-      border: none;
-      border-radius: 7px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #067A8E 0%, #00B8CC 100%);
-      color: #021014;
-      border: 1px solid var(--teal-glow);
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.28);
-    }
-
-    .btn-cyan {
-      background: rgba(0, 240, 255, 0.09);
-      color: var(--teal-glow);
-      border: 1px solid rgba(0, 240, 255, 0.4);
-    }
-
-    .btn-dark {
-      background: linear-gradient(180deg, #132229, #0A1318);
-      color: #E2E8F0;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.12);
-      color: #FCA5A5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
-
-    .dev-panel {
-      display: none;
-      background: linear-gradient(145deg, #07171E, #040B0F);
-      border: 1px solid var(--teal-glow);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .dev-panel.open { display: block; }
-
-    .dev-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-    }
-
-    .dev-header h3 { font-size: 0.96rem; color: var(--teal-glow); }
-
-    .dev-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .dev-stat {
-      background: #04090C;
-      border: 1px solid rgba(0, 240, 255, 0.18);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-family: monospace, sans-serif;
-      font-size: 0.8rem;
-      color: #99F6E4;
-    }
-
-    .dev-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    .main-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .nav-icon-btn {
-      background: linear-gradient(180deg, rgba(10, 22, 29, 0.95), rgba(5, 12, 16, 0.95));
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 10px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #94A3B8;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .nav-icon-btn .ico { font-size: 1.35rem; }
-
-    .nav-icon-btn.active {
-      background: linear-gradient(180deg, rgba(0, 240, 255, 0.18), rgba(6, 78, 94, 0.25));
-      border-color: var(--teal-glow);
-      color: #FFFFFF;
-    }
-
-    .composer {
-      background: var(--surface);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      clip-path: var(--card-clip);
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .composer h2 {
-      font-size: 1.02rem;
-      color: var(--teal-glow);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field.full { grid-column: 1 / -1; }
-
-    .field label.main-label {
-      font-size: 0.83rem;
-      font-weight: 700;
-      color: #CBD5E1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .label-right-actions { display: flex; align-items: center; gap: 8px; }
-
-    .opt {
-      font-size: 0.72rem;
-      color: var(--amber);
-      background: rgba(245, 158, 11, 0.12);
-      padding: 1px 7px;
-      border-radius: 4px;
-    }
-
-    .multi-links-box {
-      background: #04090C;
-      border: 1px solid rgba(0, 240, 255, 0.22);
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .link-row { display: flex; gap: 8px; align-items: center; }
-    .link-row input { direction: ltr; text-align: left; }
-
-    input, textarea {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 7px;
-      border: 1px solid rgba(0, 240, 255, 0.24);
-      background: #04090C;
-      color: var(--text);
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    textarea { min-height: 70px; resize: vertical; }
-
-    .media-drop {
-      background: #04090C;
-      border: 1px dashed rgba(0, 240, 255, 0.42);
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .media-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .media-info { font-size: 0.78rem; color: #5EEAD4; font-family: monospace, sans-serif; }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .search-input { max-width: 340px; width: 100%; }
-    .stats-mini { font-size: 0.82rem; color: #67E8F9; font-family: monospace, sans-serif; }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 16px;
-    }
-
-    .item-card {
-      background: linear-gradient(180deg, rgba(9, 21, 28, 0.96), rgba(5, 11, 15, 0.96));
-      border: 1px solid rgba(0, 240, 255, 0.22);
-      clip-path: var(--card-clip);
+    .brand-logo-wrap {
+      width: 74px;
+      height: 74px;
+      border-radius: 16px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .item-media {
-      width: 100%;
-      height: 185px;
-      background: #030709;
+      border: 1px solid rgba(0, 212, 182, 0.45);
+      background: #061015;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      box-shadow: 0 0 18px rgba(0, 212, 182, 0.14);
     }
 
-    .item-media img, .item-media video, .item-media iframe {
+    .brand-logo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border: none;
+      display: block;
     }
 
-    .item-media img { cursor: pointer; }
-    .no-media { color: var(--muted); font-size: 0.8rem; font-family: monospace, sans-serif; padding: 14px; text-align: center; }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
 
-    .item-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .maker-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #5ef2dc;
+      background: rgba(0, 212, 182, 0.11);
+      border: 1px solid rgba(0, 212, 182, 0.32);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
 
-    .tag-pill {
-      display: inline-block;
-      font-size: 0.72rem;
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 700;
-      color: var(--teal-glow);
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      padding: 2px 10px;
-      clip-path: var(--hex-clip);
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .badge.ok {
+      color: #34d399;
+      border-color: #065f46;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .badge.err {
+      color: #f87171;
+      border-color: #7f1d1d;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #031513;
+      border-color: var(--accent);
+      font-weight: 800;
+    }
+
+    button.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    button.edit-btn {
+      border-color: rgba(0, 212, 182, 0.45);
+      color: #5ef2dc;
+      background: rgba(0, 212, 182, 0.08);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab {
+      padding: 13px 10px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #5ef2dc;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 6px;
     }
 
-    .item-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #F8FAFC; }
-    .links-stack { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
-    .link-chip { background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; }
-    .link-url { font-family: monospace, sans-serif; font-size: 0.76rem; color: var(--teal-glow); word-break: break-all; direction: ltr; text-align: left; }
-    .link-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    .item-notes { font-size: 0.84rem; color: #CBD5E1; background: rgba(245, 158, 11, 0.07); border-right: 2px solid var(--amber); padding: 6px 9px; border-radius: 5px; white-space: pre-wrap; margin-bottom: 7px; }
-    .item-meta { font-size: 0.74rem; color: var(--muted); font-family: monospace, sans-serif; }
-    .item-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
 
-    .chat-stream { display: flex; flex-direction: column; gap: 12px; }
-    .chat-bubble { background: linear-gradient(135deg, rgba(9, 22, 29, 0.96), rgba(5, 12, 16, 0.96)); border: 1px solid rgba(0, 240, 255, 0.24); border-right: 4px solid var(--teal-glow); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .chat-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .chat-text { font-size: 0.92rem; line-height: 1.5; white-space: pre-wrap; color: #F8FAFC; }
-    .chat-media-box { max-width: 340px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 240, 255, 0.25); }
-    .chat-media-box img, .chat-media-box video { width: 100%; max-height: 220px; object-fit: cover; display: block; cursor: pointer; }
+    .opt-pill {
+      font-size: 11px;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
-    .empty-state { grid-column: 1 / -1; text-align: center; padding: 46px 16px; color: #67E8F9; opacity: 0.75; background: var(--surface); border-radius: 12px; border: 1px dashed rgba(0, 240, 255, 0.3); }
+    .req-pill {
+      font-size: 11px;
+      color: #5ef2dc;
+      background: rgba(0, 212, 182, 0.12);
+      border: 1px solid rgba(0, 212, 182, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
 
-    .modal { position: fixed; inset: 0; background: rgba(2, 6, 8, 0.93); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 999; }
-    .modal.open { display: flex; }
-    .modal img, .modal video { max-width: 92vw; max-height: 85vh; border-radius: 10px; border: 1px solid var(--teal-glow); }
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+    }
 
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #07171E; color: var(--teal-glow); border: 1px solid var(--teal-glow); padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 3000; }
-    .toast.show { opacity: 1; }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .links-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .link-add-btn {
+      min-width: 84px;
+      line-height: 1.3;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .links-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-item-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .media-box {
+      border: 1px dashed #254857;
+      background: rgba(16, 29, 36, 0.65);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .media-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #060b0e;
+      display: none;
+    }
+
+    .preview-box img,
+    .preview-box video {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .record-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .record-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+    }
+
+    .meta-item {
+      background: rgba(5, 10, 13, 0.45);
+      border: 1px solid rgba(25, 49, 61, 0.7);
+      border-radius: 10px;
+      padding: 8px 10px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .meta-key {
+      color: var(--muted);
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .record-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .record-link {
+      color: #5eead4;
+      font-size: 13px;
+      text-decoration: none;
+      background: rgba(0, 212, 182, 0.08);
+      border: 1px solid rgba(0, 212, 182, 0.25);
+      padding: 7px 10px;
+      border-radius: 10px;
+      word-break: break-all;
+    }
+
+    .record-media {
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #060b0e;
+    }
+
+    .record-media img,
+    .record-media video {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .record-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .factory-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 0 18px;
+    }
+
+    .factory-footer strong {
+      color: #5ef2dc;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+      background: #092622;
+      border: 1px solid var(--accent);
+      color: #ecfdf5;
+      padding: 12px 15px;
+      border-radius: 12px;
+      display: none;
+      z-index: 200;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 13, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 300;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
   </style>
 </head>
 <body>
-  <div id="draftLockScreen">
-    <div class="draft-sheet">
-      <div class="draft-header-line">مسودة #01 — نص غير منشور</div>
-      <div class="draft-note-preview">
-        محتوى هذه المسودة محجوب مؤقتاً.<br />
-        اكتب رمز المسودة للمتابعة:
-      </div>
-      <input
-        type="text"
-        id="draftCodeInput"
-        class="draft-code-input"
-        placeholder="الرمز"
-        autocomplete="off"
-      />
-      <button type="button" id="draftUnlockBtn" class="draft-submit-btn">فتح</button>
-      <div id="draftMsg" class="draft-msg"></div>
-    </div>
-  </div>
-
   <div class="container">
-    <header class="top-bar">
-      <div class="brand-wrap">
-        <div class="emblem-hex">🛡</div>
-        <div class="brand">
+    <div class="panel">
+      <div class="brand-header">
+        <div class="brand-logo-wrap">
+          <img
+            id="brandLogoImg"
+            src="1000222824.png"
+            alt="شعار لجنة الأمن"
+            onerror="handleLogoFallback()"
+          />
+        </div>
+        <div>
           <h1>لجنة الأمن // SECURITY VAULT</h1>
-          <small>الدردشات • المنشورات • الحسابات • روابط اختيارية بلا حدود • سكرين صور وفيديو</small>
+          <span class="maker-tag">⚡ دليل المصنع: ZeRo</span>
         </div>
       </div>
-      <div class="actions">
-        <button type="button" class="btn-dark" onclick="lockVault()">🔒 قفل الآن</button>
-        <button type="button" class="btn-cyan" onclick="openDevPanel()">🛠 أدوات المطور</button>
-        <button type="button" class="btn-cyan" onclick="exportBackup()">⬇ تصدير JSON</button>
-        <label class="btn-label btn-dark">
-          ⬆ استيراد JSON
-          <input type="file" accept="application/json" style="display:none" onchange="importBackup(event)" />
-        </label>
+
+      <div class="sub">
+        المنشورات • الدردشات العامة • الدردشات الخاصة • الحسابات • طريقة الرفع على كل الأقسام • حفظ محلي + Supabase
       </div>
-    </header>
 
-    <section id="devPanel" class="dev-panel">
-      <div class="dev-header">
-        <h3>🛠 لوحة تحكم المطور الخاصة</h3>
-        <button type="button" class="btn-dark btn-sm" onclick="closeDevPanel()">إغلاق اللوحة</button>
+      <div id="sbBadge" class="badge">Supabase: جاري التحقق...</div>
+
+      <div class="row">
+        <button type="button" onclick="lockVault()">🔒 قفل الآن</button>
+        <button type="button" onclick="toggleDevBox()">🛠️ أدوات المطور</button>
+        <button type="button" onclick="document.getElementById('logoPickerInput').click()">🖼️ تحديث شعار الثيم</button>
+        <input type="file" id="logoPickerInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)" />
+        <button type="button" onclick="exportJSON()">↓ تصدير JSON</button>
+        <button type="button" onclick="document.getElementById('importInput').click()">↑ استيراد JSON</button>
+        <input type="file" id="importInput" accept=".json" style="display:none" onchange="importJSON(event)" />
       </div>
-      <div class="dev-grid" id="devStatsGrid"></div>
-      <div class="dev-actions">
-        <button type="button" class="btn-cyan btn-sm" onclick="changePasscode()">🔑 تغيير رمز القفل</button>
-        <button type="button" class="btn-danger btn-sm" onclick="clearCurrentTabData()">🗑 مسح بيانات التبويب الحالي</button>
+
+      <div class="row">
+        <button type="button" class="primary" style="flex:1" onclick="syncWithSupabase()">🔄 مزامنة مع Supabase</button>
       </div>
-    </section>
 
-    <nav class="main-nav">
-      <button type="button" class="nav-icon-btn" data-tab="chats" onclick="switchMainTab('chats')">
-        <span class="ico">💬</span>
-        <span>الدردشات</span>
-      </button>
-      <button type="button" class="nav-icon-btn active" data-tab="posts" onclick="switchMainTab('posts')">
-        <span class="ico">📌</span>
-        <span>المنشورات</span>
-      </button>
-      <button type="button" class="nav-icon-btn" data-tab="accounts" onclick="switchMainTab('accounts')">
-        <span class="ico">👤</span>
-        <span>الحسابات</span>
-      </button>
-    </nav>
-
-    <section class="composer">
-      <h2 id="composerTitle">🛡 إضافة منشور / سجل جديد</h2>
-      <form id="entryForm" onsubmit="createEntry(event)">
-        <div class="form-grid">
-          <div class="field full">
-            <label class="main-label" for="entryTitle"><span id="titleLabelText">العنوان</span></label>
-            <input type="text" id="entryTitle" placeholder="اكتب العنوان..." required />
-          </div>
-
-          <div class="field full">
-            <label class="main-label">
-              <span id="linksLabelText">الروابط (يمكنك تركها فارغة أو إضافة عدد غير محدود من الروابط)</span>
-              <span class="label-right-actions">
-                <span class="opt">اختياري</span>
-                <button type="button" class="btn-cyan btn-sm" onclick="addLinkField()">+ إضافة رابط</button>
-              </span>
-            </label>
-            <div class="multi-links-box" id="linksContainer"></div>
-          </div>
-
-          <div class="field full">
-            <label class="main-label">
-              <span>سكرين المخالفة أو الوسائط (صور أو فيديو)</span>
-              <span class="opt">اختياري</span>
-            </label>
-            <div class="media-drop">
-              <div class="media-row">
-                <label class="btn-label btn-cyan">
-                  📁 اختيار صورة أو فيديو (سكرين)
-                  <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none" onchange="onMediaFile(event)" />
-                </label>
-                <button type="button" class="btn-dark" onclick="clearMediaFile()">إزالة الملف</button>
-                <span class="media-info" id="mediaStatus">لم يتم اختيار ملف</span>
-              </div>
-              <input type="text" id="mediaUrlInput" placeholder="أو ضع رابط مباشر لصورة أو فيديو (اختياري)..." />
-            </div>
-          </div>
-
-          <div class="field full">
-            <label class="main-label" for="entryNotes">
-              <span id="notesLabelText">ملاحظات</span>
-              <span class="opt">اختياري</span>
-            </label>
-            <textarea id="entryNotes" placeholder="أضف ملاحظات إضافية هنا (اختياري)..."></textarea>
-          </div>
-        </div>
-
-        <button type="submit" class="btn-primary" id="submitBtnText">+ حفظ في المنشورات</button>
-      </form>
-    </section>
-
-    <div class="filter-bar">
-      <input type="search" id="searchInput" class="search-input" placeholder="🔍 ابحث في أسماء الحسابات، العناوين، الروابط، أو الملاحظات..." oninput="renderActiveView()" />
-      <div class="stats-mini" id="itemsCounter">العدد: 0</div>
+      <div id="devBox" style="display:none; font-size:12px; color:var(--muted); padding-top:8px; border-top:1px solid var(--border);">
+        <div>دليل المصنع: <code>ZeRo</code></div>
+        <div>المشروع: <code>world (vzmohvfwxxfbaejnuigq)</code></div>
+        <div>الجدول: <code>public.vault_items</code></div>
+        <div id="devStatus">الحالة: جاهز</div>
+      </div>
     </div>
 
-    <div id="viewContainer"></div>
+    <div class="tabs">
+      <button id="tab-posts" type="button" class="tab active" onclick="switchBucket('posts')">📌 المنشورات</button>
+      <button id="tab-public_chats" type="button" class="tab" onclick="switchBucket('public_chats')">🌐 الدردشات العامة</button>
+      <button id="tab-private_chats" type="button" class="tab" onclick="switchBucket('private_chats')">🔒 الدردشات الخاصة</button>
+      <button id="tab-accounts" type="button" class="tab" onclick="switchBucket('accounts')">👤 الحسابات</button>
+    </div>
+
+    <div class="panel">
+      <h2 id="formHeading" class="section-title">🛡️ إضافة سجل جديد — المنشورات</h2>
+
+      <div id="editBanner" class="edit-banner">
+        <span id="editBannerText">وضع التعديل نشط</span>
+        <button type="button" onclick="cancelEdit()">إلغاء التعديل</button>
+      </div>
+
+      <div id="group-upload-method" class="field-group">
+        <div class="label-row">
+          <label for="uploadMethodInput">طريقة الرفع</label>
+          <span class="req-pill">جميع الأقسام</span>
+        </div>
+        <select id="uploadMethodInput">
+          <option value="">اختر طريقة الرفع...</option>
+          <option value="تلقائي / نظام">تلقائي / نظام</option>
+          <option value="يدوي / مشرف">يدوي / مشرف</option>
+          <option value="بلاغ مستخدم">بلاغ مستخدم</option>
+          <option value="مراجعة دورية">مراجعة دورية</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">
+          <label for="reasonInput">السبب</label>
+          <span class="req-pill">أساسي</span>
+        </div>
+        <textarea id="reasonInput" placeholder="اكتب سبب المخالفة أو الإجراء..."></textarea>
+      </div>
+
+      <div id="group-single-user" class="field-group">
+        <div class="label-row">
+          <label for="singleUserLinkInput">رابط المستخدم</label>
+          <span class="req-pill">حساب المخالف</span>
+        </div>
+        <input id="singleUserLinkInput" type="url" placeholder="https://... رابط حساب المستخدم" />
+      </div>
+
+      <div id="group-multi-users" class="field-group" style="display:none;">
+        <div class="label-row">
+          <label>رابط المستخدم (أكثر من رابط)</label>
+          <span class="req-pill">متعدد</span>
+        </div>
+        <div class="links-wrap">
+          <button type="button" class="link-add-btn" onclick="addUserLinkField()">+ إضافة<br>مستخدم</button>
+          <div id="userLinksStack" class="links-stack">
+            <input type="url" class="user-link-input" placeholder="(رابط مستخدم #1) https://..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="group-post-link" class="field-group">
+        <div class="label-row">
+          <label for="postLinkInput">رابط المنشور</label>
+          <span class="opt-pill">اختياري</span>
+        </div>
+        <input id="postLinkInput" type="url" placeholder="https://... رابط المنشور (اختياري)" />
+      </div>
+
+      <div id="group-chat-link" class="field-group" style="display:none;">
+        <div class="label-row">
+          <label for="chatLinkInput">رابط الدردشة</label>
+          <span class="req-pill">الدردشة العامة</span>
+        </div>
+        <input id="chatLinkInput" type="url" placeholder="https://... رابط الدردشة العامة" />
+      </div>
+
+      <div id="group-reporter-link" class="field-group">
+        <div class="label-row">
+          <label for="reporterLinkInput">رابط المبلغ</label>
+          <span id="reporterBadge" class="opt-pill">اختياري</span>
+        </div>
+        <input id="reporterLinkInput" type="url" placeholder="https://... رابط حساب المبلغ" />
+      </div>
+
+      <div class="field-group">
+        <div class="label-row">
+          <label>دليل المخالفة (صورة أو فيديو أو رابط)</label>
+          <span class="opt-pill">دليل</span>
+        </div>
+        <div class="media-box">
+          <div class="media-actions">
+            <button type="button" onclick="document.getElementById('mediaFileInput').click()">📁 اختيار صورة أو فيديو</button>
+            <button type="button" class="danger" onclick="clearMedia()">إزالة الدليل</button>
+            <span id="mediaStatus" class="media-status">لم يتم اختيار ملف أو رابط دليل</span>
+          </div>
+          <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display:none" onchange="handleMediaFile(event)" />
+          <input type="url" id="mediaUrlInput" placeholder="أو ضع رابط مباشر لصورة أو فيديو أو دليل..." oninput="handleDirectMediaUrl()" />
+          <div id="mediaPreview" class="preview-box"></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom:0;">
+        <button id="submitBtn" type="button" class="primary" style="flex:1" onclick="saveRecord()">+ حفظ في المنشورات</button>
+        <button type="button" onclick="resetForm()">مسح الحقول</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">📂 السجلات والوسائط المحفوظة</h2>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="ابحث في طريقة الرفع، السبب، روابط المستخدمين، أو روابط الدردشة..."
+        oninput="renderFeed()"
+      />
+      <div id="feedList" class="feed-grid"></div>
+    </div>
+
+    <div class="factory-footer">
+      دليل المصنع: <strong>ZeRo</strong> • SECURITY VAULT
+    </div>
   </div>
 
-  <div id="modal" class="modal" onclick="closeModal()">
-    <div id="modalBox" onclick="event.stopPropagation()"></div>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <h3 style="margin:0 0 8px;">الخزنة مقفلة</h3>
+      <div class="sub">أدخل رمز المرور للفتح (أو اتركه فارغاً إذا لم تعيّن رمزاً)</div>
+      <div class="field-group">
+        <label for="passInput">رمز المرور</label>
+        <input id="passInput" type="password" placeholder="••••••••" />
+      </div>
+      <button type="button" class="primary" style="width:100%" onclick="unlockVault()">فتح الخزنة</button>
+    </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const DEFAULT_PIN = "lk5s6uvj8q";
-    const DEFAULT_DEV_PIN = "xvi978g95n";
-    let activePin = DEFAULT_PIN;
-    let activeDevPin = DEFAULT_DEV_PIN;
-    let devUnlocked = false;
-    let pickedMedia = { dataUrl: "", kind: "" };
+    const SUPABASE_URL = "https://vzmohvfwxxfbaejnuigq.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_u95dAHPo7LbSd63GTjpzHQ_AIHBv8se";
+    const TABLE_NAME = "vault_items";
+    const FACTORY_MARK = "ZeRo";
 
-    let state = {
-      activeTab: "posts",
-      chats: [],
-      posts: [],
-      accounts: []
+    const STORAGE_KEY = "sec_vault_custom_sections_v1";
+    const LOGO_KEY = "sec_vault_brand_logo_v1";
+    const LOCK_KEY = "sec_vault_custom_locked_v1";
+    const PASS_KEY = "sec_vault_custom_pass_v1";
+
+    const BUCKET_LABELS = {
+      posts: "المنشورات",
+      public_chats: "الدردشات العامة",
+      private_chats: "الدردشات الخاصة",
+      accounts: "الحسابات"
     };
 
-    function unlockDraftScreen() {
-      const input = document.getElementById("draftCodeInput");
-      const msg = document.getElementById("draftMsg");
-      const val = (input.value || "").trim();
+    const sbClient =
+      window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+        : null;
 
-      if (val === activePin) {
-        msg.textContent = "";
-        input.value = "";
-        document.title = "لجنة الأمن // EMPIRE SECURITY VAULT";
-        document.getElementById("draftLockScreen").classList.add("hidden");
-      } else {
-        msg.textContent = "رمز غير صحيح";
-      }
-    }
-
-    document.getElementById("draftUnlockBtn").addEventListener("click", unlockDraftScreen);
-    document.getElementById("draftCodeInput").addEventListener("keydown", function(ev) {
-      if (ev.key === "Enter") {
-        ev.preventDefault();
-        unlockDraftScreen();
-      }
-    });
-
-    function lockVault() {
-      devUnlocked = false;
-      closeDevPanel();
-      document.title = "مسودة";
-      document.getElementById("draftMsg").textContent = "";
-      document.getElementById("draftCodeInput").value = "";
-      document.getElementById("draftLockScreen").classList.remove("hidden");
-    }
-
-    function openDevPanel() {
-      if (!devUnlocked) {
-        const key = prompt("أدخل رمز أدوات المطور:");
-        if (key === null) return;
-        if (key.trim() !== activeDevPin) {
-          showToast("تم رفض الوصول: رمز المطور غير صحيح");
-          return;
-        }
-        devUnlocked = true;
-      }
-      renderDevStats();
-      document.getElementById("devPanel").classList.add("open");
-    }
-
-    function closeDevPanel() {
-      document.getElementById("devPanel").classList.remove("open");
-    }
-
-    function renderDevStats() {
-      const kb = (new Blob([JSON.stringify(state)]).size / 1024).toFixed(1);
-      document.getElementById("devStatsGrid").innerHTML = `
-        <div class="dev-stat">CHATS: ${(state.chats || []).length}</div>
-        <div class="dev-stat">POSTS: ${(state.posts || []).length}</div>
-        <div class="dev-stat">ACCOUNTS: ${(state.accounts || []).length}</div>
-        <div class="dev-stat">MEMORY: ${kb} KB</div>
-      `;
-    }
-
-    function changePasscode() {
-      if (!devUnlocked) return;
-      const next = prompt("أدخل رمز قفل المنصة الجديد (4 أحرف/أرقام أو أكثر):");
-      if (!next || next.trim().length < 4) {
-        showToast("يجب أن يتكون الرمز من 4 خانات على الأقل");
-        return;
-      }
-      activePin = next.trim();
-      showToast("تم تحديث رمز القفل للجلسة الحالية");
-    }
-
-    function clearCurrentTabData() {
-      if (!devUnlocked) return;
-      const tab = state.activeTab;
-      if (!confirm("هل أنت متأكد من مسح جميع سجلات هذا القسم؟")) return;
-      state[tab] = [];
-      renderDevStats();
-      renderActiveView();
-      showToast("تم مسح سجلات القسم الحالي");
-    }
+    let currentBucket = "posts";
+    let editingId = null;
+    let records = [];
+    let currentMediaDataUrl = "";
+    let currentMediaKind = "";
 
     function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 3400);
     }
 
-    function syncComposerLabels() {
-      const tab = state.activeTab;
-      const composerTitle = document.getElementById("composerTitle");
-      const titleLabel = document.getElementById("titleLabelText");
-      const titleInput = document.getElementById("entryTitle");
-      const notesLabel = document.getElementById("notesLabelText");
-      const notesInput = document.getElementById("entryNotes");
-      const submitBtn = document.getElementById("submitBtnText");
+    function setBadge(text, state = "") {
+      const badge = document.getElementById("sbBadge");
+      badge.textContent = text;
+      badge.className = "badge" + (state ? " " + state : "");
+      const devStatus = document.getElementById("devStatus");
+      if (devStatus) devStatus.textContent = "الحالة: " + text;
+    }
 
-      if (tab === "chats") {
-        composerTitle.textContent = "💬 إضافة رسالة / سجل دردشة جديد";
-        titleLabel.textContent = "عنوان الدردشة أو المرسل";
-        titleInput.placeholder = "مثال: دردشة لجنة الأمن / ملاحظة فورية...";
-        notesLabel.textContent = "نص الرسالة / ملاحظات";
-        notesInput.placeholder = "اكتب نص الدردشة أو الملاحظات هنا (اختياري)...";
-        submitBtn.textContent = "+ إرسال وحفظ في الدردشات";
-      } else if (tab === "accounts") {
-        composerTitle.textContent = "👤 إضافة حساب مع سكرين";
-        titleLabel.textContent = "اسم الحساب / المعرف";
-        titleInput.placeholder = "اكتب اسم الحساب أو المعرف...";
-        notesLabel.textContent = "ملاحظات الحساب";
-        notesInput.placeholder = "أضف ملاحظات عن الحساب هنا (اختياري)...";
-        submitBtn.textContent = "+ حفظ الحساب مع السكرين";
-      } else {
-        composerTitle.textContent = "🛡 إضافة منشور / سجل جديد";
-        titleLabel.textContent = "العنوان";
-        titleInput.placeholder = "اكتب العنوان...";
-        notesLabel.textContent = "ملاحظات";
-        notesInput.placeholder = "أضف ملاحظات إضافية هنا (اختياري)...";
-        submitBtn.textContent = "+ حفظ في المنشورات";
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleLogoFallback() {
+      const savedLogo = localStorage.getItem(LOGO_KEY);
+      const img = document.getElementById("brandLogoImg");
+      if (savedLogo && img && img.src !== savedLogo) {
+        img.src = savedLogo;
+      } else if (img) {
+        img.style.display = "none";
       }
     }
 
-    function switchMainTab(tab) {
-      state.activeTab = tab;
-      document.querySelectorAll(".nav-icon-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        try {
+          localStorage.setItem(LOGO_KEY, dataUrl);
+        } catch (e) {}
+        const img = document.getElementById("brandLogoImg");
+        if (img) {
+          img.style.display = "block";
+          img.src = dataUrl;
+        }
+        showToast("تم تحديث شعار الثيم بنجاح.");
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function detectMediaKind(src) {
+      const s = String(src || "").toLowerCase();
+      if (!s) return "";
+      if (s.startsWith("data:video/") || /\.(mp4|webm|mov|m4v|ogg)(\?|#|$)/i.test(s)) {
+        return "video";
+      }
+      if (s.startsWith("data:image/") || /\.(jpg|jpeg|png|gif|webp|bmp|svg)(\?|#|$)/i.test(s)) {
+        return "image";
+      }
+      return "link";
+    }
+
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        records = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        records = [];
+      }
+    }
+
+    function saveLocalRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        showToast("تنبيه: مساحة التخزين المحلية ممتلئة بسبب حجم الوسائط.");
+      }
+    }
+
+    function applyBucketFormVisibility() {
+      const isPublicChat = currentBucket === "public_chats";
+      const isPrivateChat = currentBucket === "private_chats";
+      const isPosts = currentBucket === "posts";
+
+      document.getElementById("group-upload-method").style.display = "block";
+      document.getElementById("group-post-link").style.display = isPosts ? "block" : "none";
+
+      document.getElementById("group-multi-users").style.display = isPublicChat ? "block" : "none";
+      document.getElementById("group-chat-link").style.display = isPublicChat ? "block" : "none";
+      document.getElementById("group-single-user").style.display = isPublicChat ? "none" : "block";
+
+      const repBadge = document.getElementById("reporterBadge");
+      if (isPrivateChat) {
+        repBadge.textContent = "مطلوب";
+        repBadge.className = "req-pill";
+      } else {
+        repBadge.textContent = "اختياري";
+        repBadge.className = "opt-pill";
+      }
+
+      document.getElementById("formHeading").textContent =
+        (editingId ? "✏️ تعديل سجل — " : "🛡️ إضافة سجل جديد — ") + BUCKET_LABELS[currentBucket];
+
+      document.getElementById("submitBtn").textContent = editingId
+        ? "💾 حفظ التعديلات"
+        : "+ حفظ في " + BUCKET_LABELS[currentBucket];
+    }
+
+    function switchBucket(bucket, keepEdit = false) {
+      currentBucket = bucket;
+      if (!keepEdit && editingId) {
+        editingId = null;
+        document.getElementById("editBanner").style.display = "none";
+      }
+      ["posts", "public_chats", "private_chats", "accounts"].forEach((b) => {
+        document.getElementById("tab-" + b).classList.toggle("active", b === bucket);
       });
-      syncComposerLabels();
-      renderActiveView();
+      applyBucketFormVisibility();
+      renderFeed();
     }
 
-    function initLinkFields(count = 1) {
-      const box = document.getElementById("linksContainer");
-      box.innerHTML = "";
-      for (let i = 0; i < count; i++) addLinkField(i > 0);
-    }
-
-    function addLinkField(allowRemove = true) {
-      const box = document.getElementById("linksContainer");
-      const index = box.children.length + 1;
+    function addUserLinkField(initialValue = "") {
+      const stack = document.getElementById("userLinksStack");
+      const count = stack.querySelectorAll(".user-link-input").length + 1;
       const row = document.createElement("div");
-      row.className = "link-row";
+      row.className = "link-item-row";
 
       const input = document.createElement("input");
-      input.type = "text";
-      input.className = "multi-link-input";
-      input.placeholder = `اختياري: https://... (رابط #${index})`;
+      input.type = "url";
+      input.className = "user-link-input";
+      input.placeholder = `(رابط مستخدم #${count}) https://...`;
+      input.value = initialValue;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "danger";
+      removeBtn.textContent = "✕";
+      removeBtn.onclick = () => row.remove();
+
       row.appendChild(input);
-
-      if (allowRemove || box.children.length > 0) {
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "btn-danger btn-sm";
-        removeBtn.textContent = "✖";
-        removeBtn.onclick = () => row.remove();
-        row.appendChild(removeBtn);
-      }
-
-      box.appendChild(row);
+      row.appendChild(removeBtn);
+      stack.appendChild(row);
     }
 
-    function getCollectedLinks() {
-      return Array.from(document.querySelectorAll(".multi-link-input"))
-        .map(el => el.value.trim())
+    function setUserLinksStack(urls) {
+      const stack = document.getElementById("userLinksStack");
+      stack.innerHTML = "";
+      const list = Array.isArray(urls) && urls.length ? urls : [""];
+      list.forEach((u, i) => {
+        if (i === 0) {
+          const inp = document.createElement("input");
+          inp.type = "url";
+          inp.className = "user-link-input";
+          inp.placeholder = "(رابط مستخدم #1) https://...";
+          inp.value = u || "";
+          stack.appendChild(inp);
+        } else {
+          addUserLinkField(u || "");
+        }
+      });
+    }
+
+    function collectUserLinks() {
+      return Array.from(document.querySelectorAll(".user-link-input"))
+        .map((inp) => inp.value.trim())
         .filter(Boolean);
     }
 
-    function onMediaFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const isVid = file.type.startsWith("video/");
-      const isImg = file.type.startsWith("image/");
-      if (!isVid && !isImg) {
-        showToast("اختر صورة أو فيديو فقط");
+    function updateMediaPreview(src, kind) {
+      const box = document.getElementById("mediaPreview");
+      if (!src) {
+        box.style.display = "none";
+        box.innerHTML = "";
         return;
       }
+      const detected = kind || detectMediaKind(src);
+      if (detected === "video") {
+        box.style.display = "block";
+        box.innerHTML = `<video src="${escapeHTML(src)}" controls playsinline></video>`;
+      } else if (detected === "image") {
+        box.style.display = "block";
+        box.innerHTML = `<img src="${escapeHTML(src)}" alt="معاينة الدليل" />`;
+      } else {
+        box.style.display = "block";
+        box.innerHTML = `<div style="padding:12px; font-size:13px;"><a class="record-link" href="${escapeHTML(src)}" target="_blank" rel="noopener noreferrer">🔗 فتح رابط الدليل: ${escapeHTML(src)}</a></div>`;
+      }
+    }
+
+    function handleMediaFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      currentMediaKind = file.type.startsWith("video/") ? "video" : "image";
+      document.getElementById("mediaStatus").textContent = `الملف المحدد: ${file.name}`;
+
       const reader = new FileReader();
       reader.onload = () => {
-        pickedMedia = { dataUrl: reader.result, kind: isVid ? "video" : "image" };
-        document.getElementById("mediaStatus").textContent = `محدد (${isVid ? "فيديو" : "سكرين/صورة"}): ${file.name}`;
-        document.getElementById("mediaUrlInput").value = "";
+        currentMediaDataUrl = String(reader.result || "");
+        updateMediaPreview(currentMediaDataUrl, currentMediaKind);
       };
       reader.readAsDataURL(file);
     }
 
-    function clearMediaFile() {
-      pickedMedia = { dataUrl: "", kind: "" };
+    function handleDirectMediaUrl() {
+      const urlVal = document.getElementById("mediaUrlInput").value.trim();
+      if (!urlVal) {
+        if (!currentMediaDataUrl) {
+          currentMediaKind = "";
+          updateMediaPreview("", "");
+        }
+        return;
+      }
+      currentMediaKind = detectMediaKind(urlVal);
+      document.getElementById("mediaStatus").textContent = "تم تحديد رابط دليل";
+      updateMediaPreview(urlVal, currentMediaKind);
+    }
+
+    function clearMedia() {
+      currentMediaDataUrl = "";
+      currentMediaKind = "";
       document.getElementById("mediaFileInput").value = "";
-      document.getElementById("mediaStatus").textContent = "لم يتم اختيار ملف";
+      document.getElementById("mediaUrlInput").value = "";
+      document.getElementById("mediaStatus").textContent = "لم يتم اختيار ملف أو رابط دليل";
+      updateMediaPreview("", "");
     }
 
-    function detectKindFromUrl(url) {
-      if (!url) return "none";
-      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /youtube\.com|youtu\.be|vimeo\.com/i.test(url)) {
-        return "video";
+    function cancelEdit() {
+      editingId = null;
+      document.getElementById("editBanner").style.display = "none";
+      resetForm();
+      applyBucketFormVisibility();
+    }
+
+    function resetForm() {
+      document.getElementById("uploadMethodInput").value = "";
+      document.getElementById("reasonInput").value = "";
+      document.getElementById("singleUserLinkInput").value = "";
+      document.getElementById("postLinkInput").value = "";
+      document.getElementById("chatLinkInput").value = "";
+      document.getElementById("reporterLinkInput").value = "";
+      setUserLinksStack([""]);
+      clearMedia();
+    }
+
+    function buildTitleFromData(bucket, reason, userLinks, singleUser) {
+      const prefix = BUCKET_LABELS[bucket] || "سجل";
+      const mainUser = (bucket === "public_chats" ? (userLinks[0] || "") : singleUser) || "";
+      const shortReason = (reason || "").split("\n")[0].slice(0, 50);
+      if (shortReason && mainUser) return `${prefix} — ${shortReason}`;
+      if (shortReason) return `${prefix}: ${shortReason}`;
+      if (mainUser) return `${prefix} — ${mainUser}`;
+      return `${prefix} #${Date.now().toString().slice(-5)}`;
+    }
+
+    function serializeNotesPayload(rec) {
+      return JSON.stringify({
+        factory: FACTORY_MARK,
+        upload_method: rec.upload_method || "",
+        reason: rec.reason || "",
+        user_links: Array.isArray(rec.user_links) ? rec.user_links : [],
+        post_link: rec.post_link || "",
+        chat_link: rec.chat_link || "",
+        reporter_link: rec.reporter_link || ""
+      });
+    }
+
+    function parseRecordFields(rawItem) {
+      let extra = {};
+      if (rawItem && typeof rawItem.notes === "string" && rawItem.notes.trim().startsWith("{")) {
+        try {
+          extra = JSON.parse(rawItem.notes);
+        } catch (e) {
+          extra = {};
+        }
       }
-      return "image";
+
+      const bucket = BUCKET_LABELS[rawItem.bucket] ? rawItem.bucket : "posts";
+      const userLinks = Array.isArray(rawItem.user_links)
+        ? rawItem.user_links
+        : Array.isArray(extra.user_links)
+          ? extra.user_links
+          : Array.isArray(rawItem.links)
+            ? rawItem.links
+            : [];
+
+      const reason =
+        rawItem.reason !== undefined
+          ? rawItem.reason
+          : extra.reason !== undefined
+            ? extra.reason
+            : rawItem.notes && !rawItem.notes.trim().startsWith("{")
+              ? rawItem.notes
+              : "";
+
+      return {
+        id: rawItem.id,
+        bucket,
+        factory: rawItem.factory || extra.factory || FACTORY_MARK,
+        title: rawItem.title || buildTitleFromData(bucket, reason, userLinks, extra.user_link || ""),
+        upload_method: rawItem.upload_method || extra.upload_method || "",
+        reason: reason || "",
+        user_link: rawItem.user_link || extra.user_link || userLinks[0] || "",
+        user_links: userLinks,
+        post_link: rawItem.post_link || extra.post_link || "",
+        chat_link: rawItem.chat_link || extra.chat_link || "",
+        reporter_link: rawItem.reporter_link || extra.reporter_link || "",
+        media_url: rawItem.media_url || "",
+        media_kind: rawItem.media_kind || detectMediaKind(rawItem.media_url || ""),
+        likes: Number.isFinite(Number(rawItem.likes)) ? Number(rawItem.likes) : 0,
+        updated_at: rawItem.updated_at || new Date().toISOString()
+      };
     }
 
-    function getYT(url) {
-      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    function toSupabaseRow(rec) {
+      const safeMediaUrl =
+        rec.media_url && !String(rec.media_url).startsWith("data:") ? rec.media_url : "";
+      const combinedLinks = [
+        ...(Array.isArray(rec.user_links) ? rec.user_links : []),
+        rec.user_link,
+        rec.post_link,
+        rec.chat_link,
+        rec.reporter_link
+      ]
+        .map((x) => String(x || "").trim())
+        .filter(Boolean);
+
+      return {
+        id: rec.id,
+        bucket: rec.bucket || "posts",
+        title: rec.title || buildTitleFromData(rec.bucket, rec.reason, rec.user_links, rec.user_link),
+        links: Array.from(new Set(combinedLinks)),
+        notes: serializeNotesPayload(rec),
+        media_url: safeMediaUrl,
+        media_kind: rec.media_kind || "",
+        likes: Number.isFinite(Number(rec.likes)) ? Number(rec.likes) : 0,
+        updated_at: rec.updated_at || new Date().toISOString()
+      };
     }
 
-    function createEntry(e) {
-      e.preventDefault();
-      const title = document.getElementById("entryTitle").value.trim();
-      const links = getCollectedLinks();
-      const mediaUrlInput = document.getElementById("mediaUrlInput").value.trim();
-      const notes = document.getElementById("entryNotes").value.trim();
+    function fromSupabaseRow(row, existingLocal) {
+      const parsedRemote = parseRecordFields(row);
+      const localMedia =
+        existingLocal && existingLocal.media_url && String(existingLocal.media_url).startsWith("data:")
+          ? existingLocal.media_url
+          : "";
+      const chosenMedia = parsedRemote.media_url || localMedia || "";
+      return {
+        ...parsedRemote,
+        media_url: chosenMedia,
+        media_kind: parsedRemote.media_kind || detectMediaKind(chosenMedia)
+      };
+    }
 
-      let mediaUrl = "";
-      let mediaKind = "none";
+    function startEditRecord(id) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
 
-      if (pickedMedia.dataUrl) {
-        mediaUrl = pickedMedia.dataUrl;
-        mediaKind = pickedMedia.kind;
-      } else if (mediaUrlInput) {
-        mediaUrl = mediaUrlInput;
-        mediaKind = detectKindFromUrl(mediaUrlInput);
+      editingId = rec.id;
+      switchBucket(rec.bucket || "posts", true);
+
+      document.getElementById("editBanner").style.display = "flex";
+      document.getElementById("editBannerText").textContent =
+        `تعديل سجل في قسم «${BUCKET_LABELS[currentBucket]}»`;
+
+      document.getElementById("uploadMethodInput").value = rec.upload_method || "";
+      document.getElementById("reasonInput").value = rec.reason || "";
+      document.getElementById("singleUserLinkInput").value = rec.user_link || "";
+      document.getElementById("postLinkInput").value = rec.post_link || "";
+      document.getElementById("chatLinkInput").value = rec.chat_link || "";
+      document.getElementById("reporterLinkInput").value = rec.reporter_link || "";
+
+      const multiList =
+        Array.isArray(rec.user_links) && rec.user_links.length
+          ? rec.user_links
+          : rec.user_link
+            ? [rec.user_link]
+            : [""];
+      setUserLinksStack(multiList);
+
+      clearMedia();
+      if (rec.media_url) {
+        if (String(rec.media_url).startsWith("data:")) {
+          currentMediaDataUrl = rec.media_url;
+          currentMediaKind = rec.media_kind || detectMediaKind(rec.media_url);
+          document.getElementById("mediaStatus").textContent = "دليل محفوظ من الجهاز";
+        } else {
+          document.getElementById("mediaUrlInput").value = rec.media_url;
+          currentMediaKind = rec.media_kind || detectMediaKind(rec.media_url);
+          document.getElementById("mediaStatus").textContent = "رابط دليل محفوظ";
+        }
+        updateMediaPreview(rec.media_url, currentMediaKind);
       }
 
-      const targetBucket = state.activeTab;
-      const prefix = targetBucket === "chats" ? "CHAT-" : targetBucket === "accounts" ? "ACC-" : "SEC-";
+      document.getElementById("formHeading").scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("تم تحميل السجل للتعديل.");
+    }
 
-      state[targetBucket].unshift({
-        id: prefix + Date.now().toString(36).toUpperCase(),
-        title,
-        links,
-        mediaUrl,
-        mediaKind,
-        notes,
-        likes: 0,
-        createdAt: new Date().toLocaleDateString("ar-IQ")
+    async function saveRecord() {
+      const uploadMethod = document.getElementById("uploadMethodInput").value.trim();
+      const reason = document.getElementById("reasonInput").value.trim();
+      const userLinks = currentBucket === "public_chats" ? collectUserLinks() : [];
+      const singleUserLink =
+        currentBucket !== "public_chats"
+          ? document.getElementById("singleUserLinkInput").value.trim()
+          : "";
+      const postLink =
+        currentBucket === "posts"
+          ? document.getElementById("postLinkInput").value.trim()
+          : "";
+      const chatLink =
+        currentBucket === "public_chats"
+          ? document.getElementById("chatLinkInput").value.trim()
+          : "";
+      const reporterLink = document.getElementById("reporterLinkInput").value.trim();
+
+      const directMediaUrl = document.getElementById("mediaUrlInput").value.trim();
+      const finalMediaUrl = currentMediaDataUrl || directMediaUrl || "";
+      const finalMediaKind = finalMediaUrl
+        ? currentMediaKind || detectMediaKind(finalMediaUrl)
+        : "";
+
+      if (currentBucket === "private_chats" && !reporterLink) {
+        showToast("رابط المبلغ مطلوب في قسم الدردشات الخاصة.");
+        return;
+      }
+
+      const hasAnyContent =
+        uploadMethod ||
+        reason ||
+        singleUserLink ||
+        userLinks.length ||
+        postLink ||
+        chatLink ||
+        reporterLink ||
+        finalMediaUrl;
+
+      if (!hasAnyContent) {
+        showToast("أدخل بيانات السجل أو السبب أو الدليل قبل الحفظ.");
+        return;
+      }
+
+      const existing = editingId ? records.find((r) => r.id === editingId) : null;
+      const recObj = {
+        id: existing ? existing.id : "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        bucket: currentBucket,
+        factory: FACTORY_MARK,
+        title: buildTitleFromData(currentBucket, reason, userLinks, singleUserLink),
+        upload_method: uploadMethod,
+        reason,
+        user_link: currentBucket === "public_chats" ? (userLinks[0] || "") : singleUserLink,
+        user_links: currentBucket === "public_chats" ? userLinks : (singleUserLink ? [singleUserLink] : []),
+        post_link: postLink,
+        chat_link: chatLink,
+        reporter_link: reporterLink,
+        media_url: finalMediaUrl,
+        media_kind: finalMediaKind,
+        likes: existing ? existing.likes : 0,
+        updated_at: new Date().toISOString()
+      };
+
+      if (existing) {
+        records = records.map((r) => (r.id === existing.id ? recObj : r));
+      } else {
+        records.unshift(recObj);
+      }
+
+      saveLocalRecords();
+      renderFeed();
+
+      const wasEditing = Boolean(existing);
+      editingId = null;
+      document.getElementById("editBanner").style.display = "none";
+      resetForm();
+      applyBucketFormVisibility();
+      showToast(wasEditing ? "تم تحديث السجل بنجاح." : "تم حفظ السجل في الخزنة.");
+
+      if (sbClient) {
+        const { error } = await sbClient
+          .from(TABLE_NAME)
+          .upsert(toSupabaseRow(recObj), { onConflict: "id" });
+        if (error) {
+          setBadge("Supabase: خطأ في المزامنة", "err");
+          showToast("حُفظ محلياً، وتعذر رفعه إلى Supabase: " + error.message);
+        } else {
+          setBadge("Supabase: متصل ومتزامن", "ok");
+        }
+      }
+    }
+
+    async function toggleLike(id) {
+      const target = records.find((r) => r.id === id);
+      if (!target) return;
+      target.likes = (Number(target.likes) || 0) + 1;
+      target.updated_at = new Date().toISOString();
+      saveLocalRecords();
+      renderFeed();
+
+      if (sbClient) {
+        const { error } = await sbClient
+          .from(TABLE_NAME)
+          .upsert(toSupabaseRow(target), { onConflict: "id" });
+        if (!error) setBadge("Supabase: متصل ومتزامن", "ok");
+      }
+    }
+
+    async function deleteRecord(id) {
+      records = records.filter((r) => r.id !== id);
+      if (editingId === id) {
+        cancelEdit();
+      }
+      saveLocalRecords();
+      renderFeed();
+      showToast("تم حذف السجل.");
+
+      if (sbClient) {
+        const { error } = await sbClient.from(TABLE_NAME).delete().eq("id", id);
+        if (error) {
+          showToast("حُذف محلياً، وتعذر حذفه من Supabase: " + error.message);
+        } else {
+          setBadge("Supabase: متصل ومتزامن", "ok");
+        }
+      }
+    }
+
+    function renderLinkAnchor(label, url) {
+      if (!url) return "";
+      return `<a class="record-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHTML(label)}: ${escapeHTML(url)}</a>`;
+    }
+
+    function renderFeed() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const list = document.getElementById("feedList");
+
+      const filtered = records.filter((rec) => {
+        if ((rec.bucket || "posts") !== currentBucket) return false;
+        if (!q) return true;
+        const blob = [
+          rec.title,
+          rec.factory,
+          rec.upload_method,
+          rec.reason,
+          rec.user_link,
+          ...(rec.user_links || []),
+          rec.post_link,
+          rec.chat_link,
+          rec.reporter_link,
+          rec.media_url
+        ]
+          .join(" ")
+          .toLowerCase();
+        return blob.includes(q);
       });
 
-      document.getElementById("entryForm").reset();
-      initLinkFields(1);
-      clearMediaFile();
-      renderActiveView();
-      if (devUnlocked) renderDevStats();
-      showToast("تم الحفظ بنجاح");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="sub" style="margin-top:8px;">لا توجد سجلات محفوظة في قسم «${BUCKET_LABELS[currentBucket]}» حالياً.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((rec) => {
+          const metaRows = [];
+          if (rec.upload_method) {
+            metaRows.push(`<div class="meta-item"><span class="meta-key">طريقة الرفع:</span>${escapeHTML(rec.upload_method)}</div>`);
+          }
+          if (rec.reason) {
+            metaRows.push(`<div class="meta-item"><span class="meta-key">السبب:</span>${escapeHTML(rec.reason)}</div>`);
+          }
+
+          const linkItems = [];
+          if (rec.bucket === "public_chats") {
+            const uList = Array.isArray(rec.user_links) && rec.user_links.length ? rec.user_links : (rec.user_link ? [rec.user_link] : []);
+            uList.forEach((u, idx) => {
+              linkItems.push(renderLinkAnchor(`رابط المستخدم #${idx + 1}`, u));
+            });
+            if (rec.chat_link) linkItems.push(renderLinkAnchor("رابط الدردشة", rec.chat_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ (اختياري)", rec.reporter_link));
+          } else if (rec.bucket === "posts") {
+            if (rec.user_link) linkItems.push(renderLinkAnchor("رابط المستخدم", rec.user_link));
+            if (rec.post_link) linkItems.push(renderLinkAnchor("رابط المنشور (اختياري)", rec.post_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ (اختياري)", rec.reporter_link));
+          } else if (rec.bucket === "private_chats") {
+            if (rec.user_link) linkItems.push(renderLinkAnchor("رابط المستخدم", rec.user_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ", rec.reporter_link));
+          } else if (rec.bucket === "accounts") {
+            if (rec.user_link) linkItems.push(renderLinkAnchor("رابط المستخدم", rec.user_link));
+            if (rec.reporter_link) linkItems.push(renderLinkAnchor("رابط المبلغ (اختياري)", rec.reporter_link));
+          }
+
+          let mediaHtml = "";
+          if (rec.media_url) {
+            if (rec.media_kind === "video") {
+              mediaHtml = `<div class="record-media"><video src="${escapeHTML(rec.media_url)}" controls playsinline></video></div>`;
+            } else if (rec.media_kind === "image") {
+              mediaHtml = `<div class="record-media"><img src="${escapeHTML(rec.media_url)}" alt="دليل المخالفة" /></div>`;
+            } else {
+              linkItems.push(renderLinkAnchor("دليل المخالفة (رابط)", rec.media_url));
+            }
+          }
+
+          return `
+            <article class="record-card">
+              <div class="record-top">
+                <h3 class="record-title">${escapeHTML(rec.title)}</h3>
+                <span class="opt-pill">${escapeHTML(BUCKET_LABELS[rec.bucket] || "سجل")}</span>
+              </div>
+              ${metaRows.length ? `<div class="meta-list">${metaRows.join("")}</div>` : ""}
+              ${linkItems.length ? `<div class="record-links">${linkItems.join("")}</div>` : ""}
+              ${mediaHtml}
+              <div class="record-footer">
+                <span>🕒 ${escapeHTML(rec.updated_at || "")} • ${escapeHTML(rec.factory || FACTORY_MARK)}</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="edit-btn" onclick="startEditRecord('${escapeHTML(rec.id)}')">✏️ تعديل</button>
+                  <button type="button" onclick="toggleLike('${escapeHTML(rec.id)}')">👍 (${Number(rec.likes) || 0})</button>
+                  <button type="button" class="danger" onclick="deleteRecord('${escapeHTML(rec.id)}')">حذف</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
 
-    function likeItem(bucket, id) {
-      const item = (state[bucket] || []).find(x => x.id === id);
-      if (!item) return;
-      item.likes = (item.likes || 0) + 1;
-      renderActiveView();
-    }
+    async function syncWithSupabase() {
+      if (!sbClient) {
+        setBadge("Supabase: غير مضبوط", "err");
+        showToast("تعذر تهيئة عميل Supabase.");
+        return;
+      }
 
-    function deleteItem(bucket, id) {
-      state[bucket] = (state[bucket] || []).filter(x => x.id !== id);
-      renderActiveView();
-      if (devUnlocked) renderDevStats();
-      showToast("تم الحذف");
-    }
+      setBadge("Supabase: جاري المزامنة...", "");
+      try {
+        if (records.length) {
+          const rowsToPush = records.map(toSupabaseRow);
+          const { error: upErr } = await sbClient
+            .from(TABLE_NAME)
+            .upsert(rowsToPush, { onConflict: "id" });
+          if (upErr) throw upErr;
+        }
 
-    function copyVal(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("تم النسخ")).catch(() => showToast("تعذر النسخ"));
+        const { data, error: selErr } = await sbClient.from(TABLE_NAME).select("*");
+        if (selErr) throw selErr;
+
+        if (Array.isArray(data)) {
+          const localMap = new Map(records.map((r) => [r.id, r]));
+          const mergedMap = new Map(records.map((r) => [r.id, r]));
+
+          data.forEach((row) => {
+            if (row && row.id) {
+              mergedMap.set(row.id, fromSupabaseRow(row, localMap.get(row.id)));
+            }
+          });
+
+          records = Array.from(mergedMap.values()).sort((a, b) =>
+            String(b.updated_at || "").localeCompare(String(a.updated_at || ""))
+          );
+          saveLocalRecords();
+          renderFeed();
+        }
+
+        setBadge("Supabase: متصل ومتزامن", "ok");
+        showToast("تمت المزامنة مع Supabase بنجاح.");
+      } catch (err) {
+        setBadge("Supabase: فشل الاتصال", "err");
+        showToast("خطأ المزامنة: " + (err && err.message ? err.message : err));
       }
     }
 
-    function openModal(kind, src) {
-      const box = document.getElementById("modalBox");
-      box.innerHTML = kind === "video"
-        ? `<video src="${src}" controls autoplay></video>`
-        : `<img src="${src}" alt="معاينة" />`;
-      document.getElementById("modal").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("modalBox").innerHTML = "";
-      document.getElementById("modal").classList.remove("open");
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    function exportJSON() {
+      const payload = {
+        factory: FACTORY_MARK,
+        exported_at: new Date().toISOString(),
+        records
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "security-vault-backup.json";
+      a.href = url;
+      a.download = "security-vault-zero.json";
       a.click();
-      showToast("تم تصدير النسخة الاحتياطية");
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية JSON.");
     }
 
-    function importBackup(e) {
-      const file = e.target.files[0];
+    function importJSON(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && typeof parsed === "object") {
-            ["chats", "posts", "accounts"].forEach(k => {
-              if (Array.isArray(parsed[k])) {
-                state[k] = [...parsed[k], ...(state[k] || [])];
-              }
-            });
-            renderActiveView();
-            if (devUnlocked) renderDevStats();
-            showToast("تم استيراد البيانات بنجاح");
-          }
-        } catch {
-          showToast("ملف JSON غير صالح");
+          const rawParsed = JSON.parse(String(reader.result || "[]"));
+          const list = Array.isArray(rawParsed)
+            ? rawParsed
+            : Array.isArray(rawParsed && rawParsed.records)
+              ? rawParsed.records
+              : null;
+          if (!list) throw new Error("تنسيق JSON غير صالح");
+          const map = new Map(records.map((r) => [r.id, parseRecordFields(r)]));
+          list.forEach((item) => {
+            if (item && item.id) {
+              map.set(item.id, parseRecordFields(item));
+            }
+          });
+          records = Array.from(map.values());
+          saveLocalRecords();
+          renderFeed();
+          showToast("تم استيراد السجلات بنجاح.");
+        } catch (err) {
+          showToast("فشل الاستيراد: " + (err && err.message ? err.message : err));
         }
       };
       reader.readAsText(file);
+      event.target.value = "";
     }
 
-    function escapeHtml(s) {
-      return (s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+    function toggleDevBox() {
+      const box = document.getElementById("devBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
     }
 
-    function getItemLinks(item) {
-      if (Array.isArray(item.links)) return item.links.filter(Boolean);
-      if (item.link) return [item.link];
-      return [];
+    function lockVault() {
+      localStorage.setItem(LOCK_KEY, "1");
+      document.getElementById("lockScreen").style.display = "flex";
     }
 
-    function renderLinksHtml(links) {
-      if (!links.length) return "";
-      return `
-        <div class="links-stack">
-          ${links.map((u, idx) => {
-            const safeU = escapeHtml(u);
-            return `
-              <div class="link-chip">
-                <div class="link-url">#${idx + 1} • ${safeU}</div>
-                <div class="link-btns">
-                  <a class="btn-cyan btn-sm" href="${safeU}" target="_blank" rel="noopener noreferrer">فتح الرابط</a>
-                  <button type="button" class="btn-dark btn-sm" onclick="copyVal('${safeU}')">نسخ</button>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-    }
-
-    function renderActiveView() {
-      const bucket = state.activeTab;
-      const container = document.getElementById("viewContainer");
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const rawList = state[bucket] || [];
-      const list = rawList.filter(item => {
-        const itemLinks = getItemLinks(item);
-        return !q ||
-          (item.title && item.title.toLowerCase().includes(q)) ||
-          itemLinks.some(u => u.toLowerCase().includes(q)) ||
-          (item.notes && item.notes.toLowerCase().includes(q));
-      });
-
-      document.getElementById("itemsCounter").textContent = `العدد: ${list.length}`;
-
-      if (!list.length) {
-        container.innerHTML = `<div class="cards-grid"><div class="empty-state">لا توجد عناصر في هذا القسم حالياً. أضف عنصراً جديداً من النموذج بالأعلى.</div></div>`;
-        return;
+    function unlockVault() {
+      const savedPass = localStorage.getItem(PASS_KEY) || "";
+      const entered = document.getElementById("passInput").value || "";
+      if (!savedPass || entered === savedPass) {
+        localStorage.setItem(LOCK_KEY, "0");
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("passInput").value = "";
+        showToast("تم فتح الخزنة.");
+      } else {
+        showToast("رمز المرور غير صحيح.");
       }
-
-      if (bucket === "chats") {
-        container.className = "chat-stream";
-        container.innerHTML = list.map(c => {
-          const title = escapeHtml(c.title);
-          const notes = escapeHtml(c.notes);
-          const media = escapeHtml(c.mediaUrl);
-          const links = getItemLinks(c);
-
-          let mediaBlock = "";
-          if (c.mediaKind === "image" && media) {
-            mediaBlock = `<div class="chat-media-box"><img src="${media}" alt="${title}" onclick="openModal('image', '${media}')" /></div>`;
-          } else if (c.mediaKind === "video" && media) {
-            mediaBlock = `<div class="chat-media-box"><video src="${media}" controls preload="metadata"></video></div>`;
-          }
-
-          return `
-            <article class="chat-bubble">
-              <div class="chat-head">
-                <strong>${title}</strong>
-                <span class="item-meta">${c.id} • ${c.createdAt || ""}</span>
-              </div>
-              ${notes ? `<div class="chat-text">${notes}</div>` : ""}
-              ${mediaBlock}
-              ${renderLinksHtml(links)}
-              <div class="item-actions">
-                <button type="button" class="btn-dark btn-sm" onclick="likeItem('chats', '${c.id}')">⚡ ${c.likes || 0}</button>
-                <button type="button" class="btn-danger btn-sm" onclick="deleteItem('chats', '${c.id}')">حذف</button>
-              </div>
-            </article>
-          `;
-        }).join("");
-        return;
-      }
-
-      container.className = "cards-grid";
-      container.innerHTML = list.map(item => {
-        const title = escapeHtml(item.title);
-        const notes = escapeHtml(item.notes);
-        const media = escapeHtml(item.mediaUrl);
-        const isData = item.mediaUrl && item.mediaUrl.startsWith("data:");
-        const links = getItemLinks(item);
-
-        let mediaHtml = `<div class="no-media">[ بدون صورة أو فيديو ]</div>`;
-        let extraMediaBtn = "";
-
-        if (item.mediaKind === "image" && media) {
-          mediaHtml = `<img src="${media}" alt="${title}" onclick="openModal('image', '${media}')" onerror="this.parentElement.innerHTML='<div class=no-media>تعذر تحميل الصورة</div>'" />`;
-          extraMediaBtn = `<button type="button" class="btn-cyan" onclick="openModal('image', '${media}')">تكبير</button>`;
-        } else if (item.mediaKind === "video" && media) {
-          const yt = getYT(item.mediaUrl);
-          if (yt) {
-            mediaHtml = `<iframe src="${yt}" allowfullscreen loading="lazy"></iframe>`;
-          } else if (isData || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(item.mediaUrl)) {
-            mediaHtml = `<video src="${media}" preload="metadata" onclick="openModal('video', '${media}')" style="cursor:pointer"></video>`;
-            extraMediaBtn = `<button type="button" class="btn-cyan" onclick="openModal('video', '${media}')">تشغيل</button>`;
-          } else {
-            mediaHtml = `<div class="no-media">▶ رابط فيديو محفوظ</div>`;
-          }
-        }
-
-        const notesBox = notes ? `<div class="item-notes">${notes}</div>` : "";
-
-        return `
-          <article class="item-card">
-            <div class="item-media">${mediaHtml}</div>
-            <div class="item-body">
-              <div>
-                <span class="tag-pill">${bucket === "accounts" ? "ACCOUNT" : "SECURITY"}</span>
-                <div class="item-title">${title}</div>
-                ${renderLinksHtml(links)}
-                ${notesBox}
-                <div class="item-meta">${item.id} • ${item.createdAt || ""}</div>
-              </div>
-              <div class="item-actions">
-                <button type="button" class="btn-dark" onclick="likeItem('${bucket}', '${item.id}')">⚡ ${item.likes || 0}</button>
-                ${extraMediaBtn}
-                <button type="button" class="btn-danger" onclick="deleteItem('${bucket}', '${item.id}')">حذف</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
     }
 
-    initLinkFields(1);
-    switchMainTab(state.activeTab || "posts");
+    const savedLogoOnLoad = localStorage.getItem(LOGO_KEY);
+    if (savedLogoOnLoad) {
+      const imgEl = document.getElementById("brandLogoImg");
+      if (imgEl) imgEl.src = savedLogoOnLoad;
+    }
+
+    loadLocalRecords();
+    records = records.map(parseRecordFields);
+    applyBucketFormVisibility();
+    renderFeed();
+
+    if (localStorage.getItem(LOCK_KEY) === "1") {
+      document.getElementById("lockScreen").style.display = "flex";
+    }
+
+    if (sbClient) {
+      setBadge("Supabase: جاهز للمزامنة", "ok");
+    } else {
+      setBadge("Supabase: غير مضبوط", "err");
+    }
   </script>
 </body>
 </html>
